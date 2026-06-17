@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vue CDN登录测试</title>
+  <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+</head>
+<body>
+  <div id="app">
+    <h1>Vue CDN登录测试</h1>
+    <input type="text" v-model="username" value="testuser">
+    <input type="password" v-model="password" value="123456">
+    <button @click="handleLogin">登录</button>
+    <div>{{ message }}</div>
+  </div>
+
+  <script>
+    const { createApp } = Vue
+
+    createApp({
+      data() {
+        return {
+          username: 'testuser',
+          password: '123456',
+          message: ''
+        }
+      },
+      mounted() {
+        console.log('Vue CDN组件挂载完成');
+      },
+      methods: {
+        handleLogin() {
+          console.log('登录方法被调用');
+          console.log('用户名:', this.username);
+          console.log('密码:', this.password);
+          this.message = '正在登录...';
+          
+          // 直接使用XMLHttpRequest
+          const xhr = new XMLHttpRequest();
+          xhr.open('POST', 'http://localhost:8081/api/auth/login', true);
+          xhr.setRequestHeader('Content-Type', 'application/json');
+          
+          xhr.onreadystatechange = () => {
+            console.log('XMLHttpRequest状态变化:', xhr.readyState, xhr.status);
+            if (xhr.readyState === 4) {
+              console.log('响应状态:', xhr.status);
+              console.log('响应文本:', xhr.responseText);
+              
+              if (xhr.status === 200) {
+                try {
+                  const data = JSON.parse(xhr.responseText);
+                  console.log('登录请求响应:', data);
+                  if (data.success) {
+                    this.message = '登录成功！';
+                    alert('登录成功！');
+                  } else {
+                    this.message = '登录失败：' + (data.message || '请检查用户名和密码');
+                    alert('登录失败：' + (data.message || '请检查用户名和密码'));
+                  }
+                } catch (e) {
+                  console.error('解析响应失败:', e);
+                  this.message = '登录失败，响应格式错误';
+                  alert('登录失败，响应格式错误');
+                }
+              } else {
+                this.message = '登录失败，服务器错误';
+                alert('登录失败，服务器错误');
+              }
+            }
+          };
+          
+          xhr.onerror = () => {
+            console.error('网络错误');
+            this.message = '登录失败，请检查网络连接';
+            alert('登录失败，请检查网络连接');
+          };
+          
+          xhr.send(JSON.stringify({
+            username: this.username,
+            password: this.password
+          }));
+          console.log('登录请求已发送');
+        }
+      }
+    }).mount('#app')
+  </script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>纯JavaScript登录测试</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .login-form {
+      background-color: white;
+      padding: 40px;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      width: 400px;
+    }
+    .form-group {
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    #result {
+      margin-top: 20px;
+      padding: 10px;
+      border-radius: 4px;
+    }
+    .success {
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    .error {
+      background-color: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-form">
+    <h2>纯JavaScript登录测试</h2>
+    <div class="form-group">
+      <label for="username">用户名</label>
+      <input type="text" id="username" value="testuser">
+    </div>
+    <div class="form-group">
+      <label for="password">密码</label>
+      <input type="password" id="password" value="123456">
+    </div>
+    <button onclick="handleLogin()">登录</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function handleLogin() {
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const resultDiv = document.getElementById('result');
+
+      console.log('登录方法被调用');
+      console.log('用户名:', username);
+      console.log('密码:', password);
+
+      resultDiv.innerHTML = '正在登录...';
+
+      // 使用XMLHttpRequest
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', 'http://localhost:8081/api/auth/login', true);
+      xhr.setRequestHeader('Content-Type', 'application/json');
+      
+      xhr.onreadystatechange = function() {
+        if (xhr.readyState === 4) {
+          console.log('响应状态:', xhr.status);
+          console.log('响应文本:', xhr.responseText);
+          
+          if (xhr.status === 200) {
+            try {
+              const data = JSON.parse(xhr.responseText);
+              console.log('登录请求响应:', data);
+              if (data.success) {
+                resultDiv.innerHTML = '登录成功！';
+                resultDiv.className = 'success';
+                // 处理token，去除Bearer前缀
+                let token = data.token;
+                if (token && token.startsWith('Bearer ')) {
+                  token = token.substring(7);
+                }
+                localStorage.setItem('token', token);
+                localStorage.setItem('user', JSON.stringify({ username: username }));
+                console.log('登录成功，准备跳转到首页');
+                setTimeout(() => {
+                  window.location.href = 'http://localhost:3004/';
+                }, 1000);
+              } else {
+                resultDiv.innerHTML = '登录失败：' + (data.message || '请检查用户名和密码');
+                resultDiv.className = 'error';
+              }
+            } catch (e) {
+              console.error('解析响应失败:', e);
+              resultDiv.innerHTML = '登录失败，响应格式错误';
+              resultDiv.className = 'error';
+            }
+          } else {
+            resultDiv.innerHTML = '登录失败，服务器错误';
+            resultDiv.className = 'error';
+          }
+        }
+      };
+      
+      xhr.onerror = function() {
+        console.error('网络错误');
+        resultDiv.innerHTML = '登录失败，请检查网络连接';
+        resultDiv.className = 'error';
+      };
+      
+      xhr.send(JSON.stringify({
+        username: username,
+        password: password
+      }));
+    }
+  </script>
+</body>
+</html>

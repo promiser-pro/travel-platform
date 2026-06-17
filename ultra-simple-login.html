@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>超简单登录测试</title>
+</head>
+<body>
+  <h1>超简单登录测试</h1>
+  <input type="text" id="username" value="testuser">
+  <input type="password" id="password" value="123456">
+  <button onclick="console.log('按钮被点击了'); handleLogin()">登录</button>
+  <div id="result"></div>
+
+  <script>
+    console.log('页面加载完成');
+    
+    function handleLogin() {
+      console.log('登录方法开始执行');
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      const resultDiv = document.getElementById('result');
+
+      console.log('用户名:', username);
+      console.log('密码:', password);
+
+      resultDiv.innerHTML = '正在登录...';
+
+      // 使用fetch API
+      console.log('准备发送fetch请求');
+      fetch('http://localhost:8081/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          username: username,
+          password: password
+        })
+      })
+      .then(response => {
+        console.log('响应状态:', response.status);
+        return response.json();
+      })
+      .then(data => {
+        console.log('登录请求响应:', data);
+        if (data.success) {
+          resultDiv.innerHTML = '登录成功！';
+        } else {
+          resultDiv.innerHTML = '登录失败：' + (data.message || '请检查用户名和密码');
+        }
+      })
+      .catch(error => {
+        console.error('登录请求错误:', error);
+        resultDiv.innerHTML = '登录失败，请检查网络连接或稍后重试';
+      });
+    }
+  </script>
+</body>
+</html>

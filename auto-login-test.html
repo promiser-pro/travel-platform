@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自动登录测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border-color: #c3e6cb;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border-color: #f5c6cb;
+        }
+    </style>
+</head>
+<body>
+    <h1>自动登录测试</h1>
+    <div id="result" class="result">页面加载中...</div>
+
+    <script>
+        // 页面加载时自动执行登录操作
+        window.onload = function() {
+            const resultDiv = document.getElementById('result');
+            resultDiv.textContent = '正在登录...';
+            resultDiv.className = 'result';
+
+            // 直接调用后端API
+            fetch('http://localhost:8081/api/auth/login', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    username: 'testuser',
+                    password: '123456'
+                })
+            })
+            .then(response => {
+                console.log('响应状态:', response.status);
+                return response.json();
+            })
+            .then(data => {
+                console.log('响应数据:', data);
+                if (data.success) {
+                    resultDiv.textContent = '登录成功！Token: ' + data.token;
+                    resultDiv.className = 'result success';
+                } else {
+                    resultDiv.textContent = '登录失败: ' + data.message;
+                    resultDiv.className = 'result error';
+                }
+            })
+            .catch(error => {
+                console.error('登录错误:', error);
+                resultDiv.textContent = '登录失败: ' + (error.message || '网络错误');
+                resultDiv.className = 'result error';
+            });
+        };
+    </script>
+</body>
+</html>

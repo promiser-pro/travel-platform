@@ -1,0 +1,94 @@
+server:
+  port: 8080
+
+spring:
+  main:
+    allow-circular-references: true
+  tomcat:
+    max-threads: 200
+    min-spare-threads: 10
+    connection-timeout: 60000
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:travel_db}?useUnicode=true&characterEncoding=utf8&useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:123456}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 10MB
+  autoconfigure:
+    exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration, org.springframework.boot.autoconfigure.data.redis.RedisAutoConfiguration, org.springframework.boot.autoconfigure.data.redis.RedisRepositoriesAutoConfiguration
+  task:
+    scheduling:
+      enabled: true
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+
+jwt:
+  secret: ${JWT_SECRET:travel_secret_key_please_change_in_production_environment_at_least_256_bits}
+  expiration: ${JWT_EXPIRATION:86400000}
+
+file:
+  upload:
+    path: ${FILE_UPLOAD_PATH:./uploads}
+
+logging:
+  level:
+    root: info
+    com.travel: debug
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+  file:
+    name: logs/travel-backend.log
+    max-size: 10MB
+    max-history: 7
+
+# Spring Boot Actuator 配置
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  endpoint:
+    health:
+      show-details: always
+
+# 可靠性配置
+reliability:
+  monitoring:
+    enabled: true
+    check-interval: 30000
+  fault-tolerance:
+    enabled: true
+    max-recovery-attempts: 5
+  graceful-degradation:
+    enabled: true
+  resource-limits:
+    enabled: true
+    max-memory: 2048m
+    max-threads: 200
+    connection-timeout: 60000
+  auto-scaling:
+    enabled: false
+    min-instances: 1
+    max-instances: 3
+    cpu-threshold: 70
+    memory-threshold: 80
+    scale-up-cooldown: 60000
+    scale-down-cooldown: 120000
+  failover:
+    enabled: true
+    check-interval: 10000
+    failover-timeout: 30000

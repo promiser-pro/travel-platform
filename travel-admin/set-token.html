@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>设置Token</title>
+</head>
+<body>
+    <h1>设置Token</h1>
+    <button onclick="setToken()">设置Token并跳转到状态同步页面</button>
+    
+    <script>
+        function setToken() {
+            // 设置一个假的token
+            localStorage.setItem('token', 'fake-token-123456');
+            localStorage.setItem('userInfo', JSON.stringify({
+                id: 1,
+                username: 'admin',
+                role: 'admin'
+            }));
+            
+            // 跳转到状态同步页面
+            window.location.href = 'http://localhost:3000/state-sync';
+        }
+    </script>
+</body>
+</html>

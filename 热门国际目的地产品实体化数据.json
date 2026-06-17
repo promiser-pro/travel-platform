@@ -1,0 +1,914 @@
+{
+  "schemaVersion": "1.0",
+  "moduleType": "热门国际目的地推荐",
+  "description": "热门国际目的地旅游产品实体化数据，包含完整的产品信息、景点亮点、行程安排、住宿交通等详细信息",
+  "dataStructure": {
+    "requiredFields": [
+      "id", "type", "name", "slug", "country", "region",
+      "keyAttractions", "travelHighlights", "durationOptions",
+      "priceRange", "accommodation", "transportation", "uniqueSellingPoints"
+    ],
+    "optionalFields": [
+      "bestSeason", "visaInfo", "language", "currency",
+      "timeZone", "tips", "itinerary", "multimedia"
+    ]
+  },
+  "products": [
+    {
+      "id": "INT001",
+      "type": "attraction",
+      "name": "日本东京浪漫樱花季",
+      "slug": "tokyo-cherry-blossom",
+      "country": "日本",
+      "region": "international",
+      "city": "东京",
+      "coverImage": "tokyo-cherry-blossom-cover.jpg",
+      "rating": 4.9,
+      "reviewCount": 12580,
+      "priceStart": 4999,
+      "tags": ["樱花季", "浪漫之旅", "购物天堂", "美食探索"],
+      "status": 1,
+      "stock": 99,
+      "soldCount": 1256,
+      "description": "春季限定！漫步东京街头，感受粉色樱花雨的浪漫，体验日本传统文化与现代都市的完美融合。",
+      "keyAttractions": [
+        {
+          "name": "上野公园",
+          "description": "东京最著名的赏樱胜地，超过1200棵樱花树同时盛开，粉色花海震撼人心",
+          "highlight": "樱花祭典、日式野餐"
+        },
+        {
+          "name": "浅草寺",
+          "description": "东京最古老的寺庙，雷门标志性建筑，体验传统日本文化",
+          "highlight": "和服体验、传统小吃"
+        },
+        {
+          "name": "东京塔",
+          "description": "东京地标建筑，夜晚灯光璀璨，俯瞰整个东京夜景",
+          "highlight": "夜景摄影、浪漫约会"
+        },
+        {
+          "name": "银座购物街",
+          "description": "亚洲最著名的高端购物区，汇聚全球顶级品牌",
+          "highlight": "免税购物、品牌旗舰店"
+        },
+        {
+          "name": "秋叶原",
+          "description": "动漫迷和电子产品爱好者的天堂，二次元文化圣地",
+          "highlight": "动漫周边、电子产品"
+        }
+      ],
+      "travelHighlights": [
+        {
+          "title": "🌸 樱花季限定体验",
+          "description": "3月下旬至4月上旬，东京樱花盛开，漫步粉色花海，感受日式浪漫"
+        },
+        {
+          "title": "🍣 美食探索之旅",
+          "description": "品尝正宗寿司、拉面、和牛，体验米其林餐厅"
+        },
+        {
+          "title": "🛍️ 购物天堂",
+          "description": "银座、涩谷、原宿，满足所有购物需求"
+        },
+        {
+          "title": "🎌 文化体验",
+          "description": "和服租赁、茶道体验、传统工艺制作"
+        }
+      ],
+      "durationOptions": [
+        {
+          "duration": "5天4晚",
+          "price": 4999,
+          "description": "经典东京游，涵盖主要景点",
+          "includes": ["往返机票", "4星酒店", "机场接送", "景点门票", "中文导游"]
+        },
+        {
+          "duration": "7天6晚",
+          "price": 6999,
+          "description": "深度体验，含富士山一日游",
+          "includes": ["往返机票", "4星酒店", "机场接送", "景点门票", "富士山一日游", "中文导游"]
+        },
+        {
+          "duration": "10天9晚",
+          "price": 9999,
+          "description": "东京+京都+大阪，关东关西全景游",
+          "includes": ["往返机票", "4星酒店", "新干线", "全程导游", "所有景点门票"]
+        }
+      ],
+      "priceRange": {
+        "budget": {
+          "min": 3999,
+          "max": 5999,
+          "description": "经济型，含机票+酒店"
+        },
+        "comfort": {
+          "min": 5999,
+          "max": 8999,
+          "description": "舒适型，含机票+4星酒店+部分餐食"
+        },
+        "luxury": {
+          "min": 8999,
+          "max": 19999,
+          "description": "豪华型，含机票+5星酒店+全程餐食+私人导游"
+        }
+      },
+      "accommodation": {
+        "options": [
+          {
+            "type": "经济型酒店",
+            "priceRange": "400-600元/晚",
+            "examples": ["东横INN", "APA酒店", "Super Hotel"],
+            "features": ["干净整洁", "位置便利", "免费WiFi"]
+          },
+          {
+            "type": "舒适型酒店",
+            "priceRange": "800-1500元/晚",
+            "examples": ["三井花园酒店", "大和鲁内酒店", "相铁FRESA INN"],
+            "features": ["房间宽敞", "早餐丰富", "服务优质"]
+          },
+          {
+            "type": "豪华型酒店",
+            "priceRange": "2000-5000元/晚",
+            "examples": ["帝国酒店", "安缦东京", "丽思卡尔顿"],
+            "features": ["顶级服务", "城市景观", "米其林餐厅"]
+          },
+          {
+            "type": "特色民宿",
+            "priceRange": "500-1200元/晚",
+            "examples": ["浅草传统和室", "新宿现代公寓"],
+            "features": ["体验当地生活", "厨房设施", "独特风格"]
+          }
+        ]
+      },
+      "transportation": {
+        "flight": {
+          "departureCities": ["北京", "上海", "广州", "深圳", "成都", "杭州"],
+          "airlines": ["全日空", "日本航空", "国航", "东航", "南航"],
+          "flightTime": "2.5-4小时",
+          "priceRange": "2000-5000元往返"
+        },
+        "local": {
+          "metro": "东京地铁一日券 800日元，覆盖所有主要景点",
+          "jrPass": "JR东京广域周游券 3日券 10180日元",
+          "taxi": "起步价410日元，适合短途",
+          "recommendation": "推荐购买西瓜卡(Suica)或ICOCA卡，方便快捷"
+        },
+        "airportTransfer": {
+          "narita": "成田机场→市区：N'EX特快 3070日元 / 京成Skyliner 2470日元",
+          "haneda": "羽田机场→市区：京急线 300日元 / 单轨电车 500日元"
+        }
+      },
+      "uniqueSellingPoints": [
+        "🌸 春季限定樱花季，错过再等一年",
+        "🎌 专业中文导游，无语言障碍",
+        "🏨 精选优质酒店，保证住宿品质",
+        "🎫 景点门票全含，无需额外付费",
+        "🛍️ 免税店VIP折扣，购物更优惠",
+        "📱 全程微信群服务，24小时客服"
+      ],
+      "bestSeason": "3月下旬-4月上旬（樱花季）、10月-11月（红叶季）",
+      "visaInfo": {
+        "type": "日本个人旅游签证",
+        "validity": "单次/三年/五年",
+        "processingTime": "5-7个工作日",
+        "requirements": ["护照原件", "照片", "在职证明", "银行流水", "行程单"]
+      },
+      "language": "日语，英语通用，主要景点有中文标识",
+      "currency": "日元(JPY)，1人民币≈20日元",
+      "timeZone": "UTC+9，比中国快1小时",
+      "tips": [
+        "提前1-2个月预订机票和酒店，樱花季价格较高",
+        "日本电压为110V，需带转换插头",
+        "公共场所保持安静，不要边走边吃",
+        "垃圾需分类投放，街上垃圾桶较少",
+        "餐厅无需小费，服务费已含"
+      ],
+      "itinerary": {
+        "5天4晚": [
+          {
+            "day": 1,
+            "title": "抵达东京",
+            "activities": ["机场接机", "入住酒店", "新宿歌舞伎町夜游"]
+          },
+          {
+            "day": 2,
+            "title": "东京经典游",
+            "activities": ["浅草寺", "隅田川游船", "银座购物", "东京塔夜景"]
+          },
+          {
+            "day": 3,
+            "title": "樱花浪漫日",
+            "activities": ["上野公园赏樱", "东京国立博物馆", "秋叶原动漫街"]
+          },
+          {
+            "day": 4,
+            "title": "自由活动",
+            "activities": ["原宿竹下通", "涩谷十字路口", "表参道购物"]
+          },
+          {
+            "day": 5,
+            "title": "返程",
+            "activities": ["酒店退房", "机场送机", "免税店购物"]
+          }
+        ]
+      },
+      "multimedia": {
+        "coverImage": "tokyo-cherry-blossom.jpg",
+        "gallery": [
+          "ueno-park-sakura.jpg",
+          "sensoji-temple.jpg",
+          "tokyo-tower-night.jpg",
+          "ginza-shopping.jpg"
+        ],
+        "video": "tokyo-promo.mp4"
+      }
+    },
+    {
+      "id": "INT002",
+      "type": "attraction",
+      "name": "泰国普吉岛阳光海滩",
+      "slug": "phuket-beach-resort",
+      "country": "泰国",
+      "region": "international",
+      "city": "普吉岛",
+      "coverImage": "phuket-beach-cover.jpg",
+      "rating": 4.8,
+      "reviewCount": 18920,
+      "priceStart": 2999,
+      "tags": ["海岛度假", "阳光沙滩", "水上活动", "海鲜美食"],
+      "status": 1,
+      "stock": 88,
+      "soldCount": 2345,
+      "description": "东南亚最受欢迎的海岛度假胜地，碧海蓝天、细软沙滩、丰富水上活动，是放松身心的绝佳选择。",
+      "keyAttractions": [
+        {
+          "name": "芭东海滩",
+          "description": "普吉岛最热闹的海滩，夜生活丰富，酒吧街、购物中心一应俱全",
+          "highlight": "夜生活、水上活动"
+        },
+        {
+          "name": "皮皮岛",
+          "description": "电影《海滩》取景地，碧绿海水、白色沙滩，浮潜天堂",
+          "highlight": "浮潜、跳岛游"
+        },
+        {
+          "name": "皇帝岛",
+          "description": "水质清澈见底，珊瑚礁丰富，潜水爱好者的圣地",
+          "highlight": "深潜、浮潜"
+        },
+        {
+          "name": "普吉大佛",
+          "description": "45米高的白色大理石佛像，俯瞰普吉岛全景",
+          "highlight": "佛教文化、全景视野"
+        },
+        {
+          "name": "查龙寺",
+          "description": "普吉岛最大的佛教寺庙，泰式建筑精美",
+          "highlight": "佛教文化、建筑摄影"
+        }
+      ],
+      "travelHighlights": [
+        {
+          "title": "🏖️ 阳光海滩",
+          "description": "绵延数公里的金色沙滩，清澈见底的海水，享受日光浴"
+        },
+        {
+          "title": "🤿 水上活动",
+          "description": "浮潜、深潜、皮划艇、香蕉船、摩托艇等丰富水上项目"
+        },
+        {
+          "title": "🦞 海鲜美食",
+          "description": "新鲜海鲜大餐，泰式料理，夜市小吃"
+        },
+        {
+          "title": "💆 泰式按摩",
+          "description": "正宗泰式按摩、SPA，放松身心"
+        }
+      ],
+      "durationOptions": [
+        {
+          "duration": "5天4晚",
+          "price": 2999,
+          "description": "经典海岛游，含皮皮岛一日游",
+          "includes": ["往返机票", "4星海景酒店", "机场接送", "皮皮岛一日游", "早餐"]
+        },
+        {
+          "duration": "6天5晚",
+          "price": 3999,
+          "description": "深度体验，含皇帝岛+皮皮岛",
+          "includes": ["往返机票", "5星度假村", "机场接送", "双岛游", "早餐+晚餐"]
+        },
+        {
+          "duration": "8天7晚",
+          "price": 5999,
+          "description": "豪华度假，含SPA+潜水课程",
+          "includes": ["往返机票", "5星度假村", "机场接送", "双岛游", "SPA体验", "潜水课程", "全餐"]
+        }
+      ],
+      "priceRange": {
+        "budget": {
+          "min": 2499,
+          "max": 3999,
+          "description": "经济型，含机票+3星酒店"
+        },
+        "comfort": {
+          "min": 3999,
+          "max": 6999,
+          "description": "舒适型，含机票+4星海景酒店+部分餐食"
+        },
+        "luxury": {
+          "min": 6999,
+          "max": 15999,
+          "description": "豪华型，含机票+5星度假村+全餐+私人泳池"
+        }
+      },
+      "accommodation": {
+        "options": [
+          {
+            "type": "经济型酒店",
+            "priceRange": "200-400元/晚",
+            "examples": ["芭东海滩酒店", "卡塔海滩旅馆"],
+            "features": ["干净整洁", "近海滩", "免费WiFi"]
+          },
+          {
+            "type": "舒适型酒店",
+            "priceRange": "500-1000元/晚",
+            "examples": ["普吉岛万豪", "卡伦海滩度假村"],
+            "features": ["海景房", "游泳池", "餐厅"]
+          },
+          {
+            "type": "豪华度假村",
+            "priceRange": "1500-5000元/晚",
+            "examples": ["普吉岛悦榕庄", "安达曼酒店", "卡马拉海滩度假村"],
+            "features": ["私人泳池", "私人海滩", "顶级SPA", "米其林餐厅"]
+          }
+        ]
+      },
+      "transportation": {
+        "flight": {
+          "departureCities": ["北京", "上海", "广州", "深圳", "成都", "昆明"],
+          "airlines": ["泰国航空", "春秋航空", "东方航空", "南方航空"],
+          "flightTime": "4-6小时",
+          "priceRange": "1500-4000元往返"
+        },
+        "local": {
+          "taxi": "机场到芭东约800泰铢",
+          "tuktuk": "特色交通工具，需砍价",
+          "rental": "摩托车租赁约200泰铢/天",
+          "recommendation": "建议预订酒店接送服务"
+        }
+      },
+      "uniqueSellingPoints": [
+        "🏝️ 免签入境，说走就走",
+        "💰 性价比高，消费水平低",
+        "🌞 全年适合旅游，阳光充足",
+        "🤿 世界级潜水胜地",
+        "💆 正宗泰式按摩SPA",
+        "🦞 新鲜海鲜，价格实惠"
+      ],
+      "bestSeason": "11月-次年4月（旱季），5-10月雨季价格更优惠",
+      "visaInfo": {
+        "type": "免签",
+        "validity": "免签入境30天",
+        "processingTime": "无需办理",
+        "requirements": ["护照有效期6个月以上", "往返机票", "酒店预订单"]
+      },
+      "language": "泰语，英语通用，旅游区有中文服务",
+      "currency": "泰铢(THB)，1人民币≈5泰铢",
+      "timeZone": "UTC+7，比中国慢1小时",
+      "tips": [
+        "防晒霜必不可少，紫外线强烈",
+        "海边活动注意安全，听从教练指导",
+        "尊重当地佛教文化，进入寺庙需脱鞋",
+        "砍价是常态，但保持礼貌",
+        "饮用瓶装水，避免生水"
+      ],
+      "multimedia": {
+        "coverImage": "phuket-beach.jpg",
+        "gallery": [
+          "patong-beach.jpg",
+          "phi-phi-island.jpg",
+          "phuket-big-buddha.jpg",
+          "thai-massage.jpg"
+        ]
+      }
+    },
+    {
+      "id": "INT003",
+      "type": "attraction",
+      "name": "马尔代夫蜜月天堂",
+      "slug": "maldives-honeymoon",
+      "country": "马尔代夫",
+      "region": "international",
+      "city": "马累",
+      "coverImage": "maldives-resort-cover.jpg",
+      "rating": 4.95,
+      "reviewCount": 8650,
+      "priceStart": 12999,
+      "tags": ["蜜月首选", "私人岛屿", "水上别墅", "潜水胜地"],
+      "status": 1,
+      "stock": 50,
+      "soldCount": 890,
+      "description": "全球顶级海岛度假胜地，一岛一酒店的独特体验，水晶般清澈的海水，洁白细腻的沙滩，是蜜月和浪漫度假的不二之选。",
+      "keyAttractions": [
+        {
+          "name": "水上别墅",
+          "description": "建在泻湖之上的豪华别墅，推门即是碧蓝海水，私密性极佳",
+          "highlight": "私人泳池、玻璃地板、海景浴缸"
+        },
+        {
+          "name": "海底餐厅",
+          "description": "全球首家全玻璃海底餐厅，边用餐边观赏海洋生物",
+          "highlight": "浪漫晚餐、海洋奇观"
+        },
+        {
+          "name": "潜水天堂",
+          "description": "世界顶级潜水胜地，能见度超过30米，珊瑚礁和海洋生物丰富",
+          "highlight": "浮潜、深潜、夜潜"
+        },
+        {
+          "name": "日落巡航",
+          "description": "乘坐传统多尼船出海，欣赏印度洋绝美日落",
+          "highlight": "香槟日落、海豚伴游"
+        },
+        {
+          "name": "私人沙滩",
+          "description": "每个度假岛都有专属私人沙滩，享受极致私密",
+          "highlight": "无人打扰、专属服务"
+        }
+      ],
+      "travelHighlights": [
+        {
+          "title": "💑 蜜月首选",
+          "description": "全球最佳蜜月目的地，浪漫氛围无与伦比"
+        },
+        {
+          "title": "🏝️ 一岛一酒店",
+          "description": "私密性极高，每个岛屿只有一家酒店"
+        },
+        {
+          "title": "🤿 潜水胜地",
+          "description": "世界顶级潜水点，海洋生物丰富"
+        },
+        {
+          "title": "🌅 绝美日落",
+          "description": "印度洋日落，浪漫至极"
+        }
+      ],
+      "durationOptions": [
+        {
+          "duration": "5天4晚",
+          "price": 12999,
+          "description": "经济型岛屿，沙屋+水屋组合",
+          "includes": ["往返机票", "4星岛屿", "快艇接送", "早晚餐", "浮潜装备"]
+        },
+        {
+          "duration": "6天5晚",
+          "price": 19999,
+          "description": "豪华型岛屿，全水屋体验",
+          "includes": ["往返机票", "5星岛屿", "水飞接送", "一价全包", "SPA体验"]
+        },
+        {
+          "duration": "7天6晚",
+          "price": 29999,
+          "description": "顶级奢华岛屿，私人管家服务",
+          "includes": ["往返机票", "6星岛屿", "水飞接送", "一价全包", "私人管家", "日落巡航", "蜜月布置"]
+        }
+      ],
+      "priceRange": {
+        "budget": {
+          "min": 10000,
+          "max": 20000,
+          "description": "经济型4星岛屿，含机票+沙屋"
+        },
+        "comfort": {
+          "min": 20000,
+          "max": 40000,
+          "description": "豪华型5星岛屿，含机票+水屋+一价全包"
+        },
+        "luxury": {
+          "min": 40000,
+          "max": 100000,
+          "description": "顶级6星岛屿，含机票+顶级水屋+私人管家"
+        }
+      },
+      "accommodation": {
+        "options": [
+          {
+            "type": "沙滩别墅",
+            "priceRange": "1500-3000元/晚",
+            "features": ["私人沙滩", "热带花园", "室外淋浴"]
+          },
+          {
+            "type": "水上别墅",
+            "priceRange": "3000-8000元/晚",
+            "features": ["私人泳池", "玻璃地板", "直接入海", "海景浴缸"]
+          },
+          {
+            "type": "总统套房",
+            "priceRange": "10000-50000元/晚",
+            "features": ["私人管家", "私人泳池", "私人沙滩", "专属餐厅"]
+          }
+        ]
+      },
+      "transportation": {
+        "flight": {
+          "departureCities": ["北京", "上海", "广州", "香港"],
+          "airlines": ["新加坡航空", "阿联酋航空", "卡塔尔航空", "斯里兰卡航空"],
+          "flightTime": "8-12小时（含转机）",
+          "priceRange": "4000-10000元往返"
+        },
+        "local": {
+          "speedboat": "快艇上岛，30-60分钟",
+          "seaplane": "水上飞机上岛，15-30分钟，可俯瞰群岛美景",
+          "recommendation": "建议选择水飞，体验独特"
+        }
+      },
+      "uniqueSellingPoints": [
+        "💑 全球最佳蜜月目的地",
+        "🏝️ 一岛一酒店，极致私密",
+        "🤿 世界顶级潜水胜地",
+        "🌅 印度洋绝美日落",
+        "🏨 水上别墅，推门入海",
+        "👨‍💼 私人管家服务"
+      ],
+      "bestSeason": "11月-次年4月（旱季），5-10月雨季价格优惠30%",
+      "visaInfo": {
+        "type": "落地签",
+        "validity": "落地签30天免费",
+        "processingTime": "抵达时办理",
+        "requirements": ["护照有效期6个月以上", "往返机票", "酒店预订单"]
+      },
+      "language": "迪维希语，英语通用，度假村有中文服务",
+      "currency": "马尔代夫拉菲亚(MVR)，度假村通用美元",
+      "timeZone": "UTC+5，比中国慢3小时",
+      "tips": [
+        "提前3-6个月预订，热门岛屿一位难求",
+        "选择一价全包套餐更划算",
+        "防晒霜SPF50+必不可少",
+        "尊重伊斯兰教习俗，度假村外禁止饮酒",
+        "带好晕船药，部分岛屿需长时间船程"
+      ],
+      "multimedia": {
+        "coverImage": "maldives-resort.jpg",
+        "gallery": [
+          "water-villa.jpg",
+          "underwater-restaurant.jpg",
+          "sunset-cruise.jpg",
+          "diving-paradise.jpg"
+        ]
+      }
+    },
+    {
+      "id": "INT004",
+      "type": "attraction",
+      "name": "瑞士阿尔卑斯雪山之旅",
+      "slug": "swiss-alps-adventure",
+      "country": "瑞士",
+      "region": "international",
+      "city": "因特拉肯",
+      "coverImage": "swiss-alps-cover.jpg",
+      "rating": 4.9,
+      "reviewCount": 6780,
+      "priceStart": 15999,
+      "tags": ["雪山奇景", "滑雪胜地", "童话小镇", "火车旅行"],
+      "status": 1,
+      "stock": 66,
+      "soldCount": 567,
+      "description": "欧洲屋脊阿尔卑斯山脉的壮美风光，少女峰、马特洪峰、铁力士山，乘坐全景列车穿越童话世界，体验瑞士的精致与浪漫。",
+      "keyAttractions": [
+        {
+          "name": "少女峰",
+          "description": "欧洲之巅，海拔4158米，乘坐齿轮火车直达山顶，欣赏阿尔卑斯全景",
+          "highlight": "冰川体验、山顶餐厅、冰宫"
+        },
+        {
+          "name": "马特洪峰",
+          "description": "阿尔卑斯山最著名的山峰，独特的金字塔造型，瑞士名片",
+          "highlight": "日出观景、戈尔内格拉特观景台"
+        },
+        {
+          "name": "因特拉肯",
+          "description": "两湖之间的童话小镇，户外运动天堂",
+          "highlight": "滑翔伞、跳伞、游船"
+        },
+        {
+          "name": "卢塞恩",
+          "description": "瑞士最美丽的城市，卡佩尔廊桥、狮子纪念碑",
+          "highlight": "古城漫步、湖上游船"
+        },
+        {
+          "name": "冰川快车",
+          "description": "世界最慢的快车，穿越291座桥梁和91条隧道，全景玻璃车厢",
+          "highlight": "全景观光、阿尔卑斯风光"
+        }
+      ],
+      "travelHighlights": [
+        {
+          "title": "🏔️ 雪山奇景",
+          "description": "阿尔卑斯山脉壮美风光，终年积雪"
+        },
+        {
+          "title": "🚂 火车旅行",
+          "description": "冰川快车、黄金列车，穿越童话世界"
+        },
+        {
+          "title": "⛷️ 滑雪胜地",
+          "description": "世界顶级滑雪场，12月-3月雪季"
+        },
+        {
+          "title": "🏘️ 童话小镇",
+          "description": "因特拉肯、格林德瓦、采尔马特，如诗如画"
+        }
+      ],
+      "durationOptions": [
+        {
+          "duration": "7天6晚",
+          "price": 15999,
+          "description": "经典瑞士游，含少女峰+卢塞恩",
+          "includes": ["往返机票", "3星酒店", "瑞士通票", "少女峰门票", "早餐"]
+        },
+        {
+          "duration": "10天9晚",
+          "price": 22999,
+          "description": "深度体验，含冰川快车+马特洪峰",
+          "includes": ["往返机票", "4星酒店", "瑞士通票", "冰川快车", "少女峰", "马特洪峰", "早餐"]
+        },
+        {
+          "duration": "12天11晚",
+          "price": 32999,
+          "description": "全景瑞士，含滑雪体验",
+          "includes": ["往返机票", "4星酒店", "瑞士通票", "冰川快车", "少女峰", "马特洪峰", "滑雪课程", "全餐"]
+        }
+      ],
+      "priceRange": {
+        "budget": {
+          "min": 12000,
+          "max": 20000,
+          "description": "经济型，含机票+3星酒店+瑞士通票"
+        },
+        "comfort": {
+          "min": 20000,
+          "max": 35000,
+          "description": "舒适型，含机票+4星酒店+瑞士通票+主要景点门票"
+        },
+        "luxury": {
+          "min": 35000,
+          "max": 80000,
+          "description": "豪华型，含机票+5星酒店+私人导游+头等舱火车票"
+        }
+      },
+      "accommodation": {
+        "options": [
+          {
+            "type": "经济型酒店",
+            "priceRange": "800-1500元/晚",
+            "examples": ["Ibis", "Holiday Inn Express"],
+            "features": ["干净整洁", "位置便利", "免费WiFi"]
+          },
+          {
+            "type": "舒适型酒店",
+            "priceRange": "1500-3000元/晚",
+            "examples": ["瑞士酒店", "美居酒店"],
+            "features": ["山景房", "餐厅", "SPA"]
+          },
+          {
+            "type": "豪华型酒店",
+            "priceRange": "3000-10000元/晚",
+            "examples": ["维多利亚少女峰酒店", "蒙特勒皇宫酒店"],
+            "features": ["湖景/山景", "米其林餐厅", "顶级SPA", "私人管家"]
+          }
+        ]
+      },
+      "transportation": {
+        "flight": {
+          "departureCities": ["北京", "上海", "广州", "香港"],
+          "airlines": ["瑞士航空", "汉莎航空", "法航", "荷航"],
+          "flightTime": "10-14小时（含转机）",
+          "priceRange": "5000-12000元往返"
+        },
+        "local": {
+          "swissPass": "瑞士通票，覆盖火车、巴士、游船，博物馆免费",
+          "train": "瑞士火车准点率世界最高，舒适便捷",
+          "recommendation": "强烈推荐购买瑞士通票，性价比极高"
+        }
+      },
+      "uniqueSellingPoints": [
+        "🏔️ 欧洲屋脊阿尔卑斯山",
+        "🚂 世界最美火车线路",
+        "⛷️ 世界顶级滑雪胜地",
+        "🏘️ 童话般的小镇风光",
+        "🍫 瑞士巧克力、奶酪火锅",
+        "⌚ 瑞士手表购物天堂"
+      ],
+      "bestSeason": "6-9月（夏季徒步）、12-3月（冬季滑雪）",
+      "visaInfo": {
+        "type": "申根签证",
+        "validity": "90天",
+        "processingTime": "10-15个工作日",
+        "requirements": ["护照原件", "照片", "在职证明", "银行流水", "行程单", "保险"]
+      },
+      "language": "德语、法语、意大利语、罗曼什语，英语通用",
+      "currency": "瑞士法郎(CHF)，1人民币≈0.13瑞士法郎",
+      "timeZone": "UTC+1，比中国慢7小时（夏令时慢6小时）",
+      "tips": [
+        "瑞士物价较高，提前做好预算",
+        "购买瑞士通票可节省大量交通费用",
+        "山上温差大，带好保暖衣物",
+        "餐厅用餐需付小费，约10%",
+        "商店周日不营业，提前采购"
+      ],
+      "multimedia": {
+        "coverImage": "swiss-alps.jpg",
+        "gallery": [
+          "jungfraujoch.jpg",
+          "matterhorn.jpg",
+          "glacier-express.jpg",
+          "interlaken-town.jpg"
+        ]
+      }
+    },
+    {
+      "id": "INT005",
+      "type": "attraction",
+      "name": "冰岛极光探险之旅",
+      "slug": "iceland-aurora-adventure",
+      "country": "冰岛",
+      "region": "international",
+      "city": "雷克雅未克",
+      "coverImage": "iceland-aurora-cover.jpg",
+      "rating": 4.85,
+      "reviewCount": 4560,
+      "priceStart": 18999,
+      "tags": ["极光观测", "冰川探险", "地热温泉", "自然奇观"],
+      "status": 1,
+      "stock": 40,
+      "soldCount": 345,
+      "description": "世界最北端的国家，追逐北极光、探索冰川蓝冰洞、泡地热温泉、观赏间歇泉，感受地球最原始的自然力量。",
+      "keyAttractions": [
+        {
+          "name": "北极光",
+          "description": "9月至次年3月可观测，绿色、紫色光带在夜空中舞动，梦幻至极",
+          "highlight": "极光摄影、专业向导"
+        },
+        {
+          "name": "蓝冰洞",
+          "description": "冰川内部形成的天然冰洞，蓝色水晶般的奇幻世界",
+          "highlight": "冰川徒步、冰洞探险"
+        },
+        {
+          "name": "蓝湖温泉",
+          "description": "世界著名地热温泉，乳蓝色温泉水，富含矿物质",
+          "highlight": "温泉SPA、护肤体验"
+        },
+        {
+          "name": "黄金圈",
+          "description": "冰岛最著名景点路线：辛格维利尔国家公园、盖歇尔间歇泉、黄金瀑布",
+          "highlight": "板块裂缝、间歇泉、瀑布"
+        },
+        {
+          "name": "黑沙滩",
+          "description": "维克镇黑沙滩，黑色火山砂，巨浪拍岸，壮观震撼",
+          "highlight": "海蚀洞、玄武岩柱"
+        }
+      ],
+      "travelHighlights": [
+        {
+          "title": "🌌 北极光",
+          "description": "追逐极光，见证大自然最壮观的灯光秀"
+        },
+        {
+          "title": "🧊 冰川探险",
+          "description": "蓝冰洞、冰川徒步，探索冰与火之国"
+        },
+        {
+          "title": "♨️ 地热温泉",
+          "description": "蓝湖温泉，天然SPA体验"
+        },
+        {
+          "title": "🌋 自然奇观",
+          "description": "间歇泉、瀑布、火山，感受地球力量"
+        }
+      ],
+      "durationOptions": [
+        {
+          "duration": "6天5晚",
+          "price": 18999,
+          "description": "经典极光之旅，含黄金圈+蓝湖",
+          "includes": ["往返机票", "3星酒店", "机场接送", "黄金圈一日游", "蓝湖温泉", "极光团"]
+        },
+        {
+          "duration": "8天7晚",
+          "price": 25999,
+          "description": "深度探险，含蓝冰洞+冰川徒步",
+          "includes": ["往返机票", "4星酒店", "机场接送", "黄金圈", "蓝湖温泉", "蓝冰洞", "冰川徒步", "极光团"]
+        },
+        {
+          "duration": "10天9晚",
+          "price": 35999,
+          "description": "环岛全景游，含斯奈山半岛",
+          "includes": ["往返机票", "4星酒店", "全程租车", "环岛路线", "所有景点门票", "极光团"]
+        }
+      ],
+      "priceRange": {
+        "budget": {
+          "min": 15000,
+          "max": 25000,
+          "description": "经济型，含机票+3星酒店+基础行程"
+        },
+        "comfort": {
+          "min": 25000,
+          "max": 40000,
+          "description": "舒适型，含机票+4星酒店+深度行程"
+        },
+        "luxury": {
+          "min": 40000,
+          "max": 80000,
+          "description": "豪华型，含机票+5星酒店+私人向导+直升机观光"
+        }
+      },
+      "accommodation": {
+        "options": [
+          {
+            "type": "经济型酒店",
+            "priceRange": "1000-2000元/晚",
+            "features": ["干净整洁", "位置便利", "免费WiFi"]
+          },
+          {
+            "type": "舒适型酒店",
+            "priceRange": "2000-4000元/晚",
+            "features": ["极光警报", "温泉浴缸", "餐厅"]
+          },
+          {
+            "type": "特色玻璃屋",
+            "priceRange": "4000-8000元/晚",
+            "features": ["玻璃穹顶", "躺在床上看极光", "私人温泉"]
+          }
+        ]
+      },
+      "transportation": {
+        "flight": {
+          "departureCities": ["北京", "上海", "香港"],
+          "airlines": ["冰岛航空", "芬兰航空", "北欧航空"],
+          "flightTime": "12-16小时（含转机）",
+          "priceRange": "6000-15000元往返"
+        },
+        "local": {
+          "rental": "租车自驾最方便，需国际驾照",
+          "tour": "参加当地一日游团",
+          "recommendation": "建议租车自驾或参加当地团"
+        }
+      },
+      "uniqueSellingPoints": [
+        "🌌 追逐北极光，人生必体验",
+        "🧊 蓝冰洞探险，独一无二",
+        "♨️ 蓝湖温泉，天然SPA",
+        "🌋 冰与火之国，自然奇观",
+        "📸 摄影天堂，出片率100%",
+        "🚗 自驾环岛，自由探索"
+      ],
+      "bestSeason": "9月-次年3月（极光季）、6-8月（夏季环岛）",
+      "visaInfo": {
+        "type": "申根签证",
+        "validity": "90天",
+        "processingTime": "10-15个工作日",
+        "requirements": ["护照原件", "照片", "在职证明", "银行流水", "行程单", "保险"]
+      },
+      "language": "冰岛语，英语通用",
+      "currency": "冰岛克朗(ISK)，1人民币≈20冰岛克朗",
+      "timeZone": "UTC+0，比中国慢8小时",
+      "tips": [
+        "极光观测需晴朗夜晚，建议多留几天",
+        "冰岛天气多变，带好防风防雨衣物",
+        "物价极高，餐厅消费较贵",
+        "自驾注意安全，部分道路需四驱车",
+        "蓝湖温泉需提前预订"
+      ],
+      "multimedia": {
+        "coverImage": "iceland-aurora.jpg",
+        "gallery": [
+          "blue-ice-cave.jpg",
+          "blue-lagoon.jpg",
+          "geyser.jpg",
+          "black-sand-beach.jpg"
+        ]
+      }
+    }
+  ],
+  "statistics": {
+    "totalProducts": 5,
+    "countries": ["日本", "泰国", "马尔代夫", "瑞士", "冰岛"],
+    "averageRating": 4.88,
+    "totalReviews": 51490,
+    "priceRange": {
+      "min": 2999,
+      "max": 35999
+    },
+    "categories": {
+      "海岛度假": 2,
+      "雪山探险": 2,
+      "文化体验": 1
+    }
+  }
+}

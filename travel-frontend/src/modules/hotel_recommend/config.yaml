@@ -1,0 +1,8 @@
+name: "hotel_recommend"
+type: "static"
+uiTemplate: "cardGrid"
+fields: ["name", "image", "price", "rating", "tags"]
+pollingInterval: 7200
+api:
+  list: "/api/hotels/recommend"
+description: "热门酒店推荐模块"

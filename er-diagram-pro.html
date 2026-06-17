@@ -1,0 +1,486 @@
+
+&lt;!DOCTYPE html&gt;
+&lt;html lang="zh-CN"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;旅游服务平台 - 数据库实体关系图 (规范版)&lt;/title&gt;
+    &lt;style&gt;
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: "Microsoft YaHei", "SimHei", sans-serif;
+            background: #f8fafc;
+            padding: 20px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .header h1 {
+            color: #1e293b;
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+        .header .subtitle {
+            color: #64748b;
+            font-size: 14px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            padding: 30px;
+        }
+        .canvas-wrapper {
+            position: relative;
+            overflow: auto;
+            background: linear-gradient(to bottom right, #f0f4f8, #e2e8f0);
+            border-radius: 12px;
+            padding: 20px;
+        }
+        svg {
+            display: block;
+            margin: 0 auto;
+        }
+        .entity {
+            cursor: move;
+            user-select: none;
+        }
+        .entity-rect {
+            fill: white;
+            stroke: #1e293b;
+            stroke-width: 2.5;
+            rx: 6;
+            filter: drop-shadow(2px 4px 8px rgba(0,0,0,0.1));
+        }
+        .entity-title {
+            font-size: 18px;
+            font-weight: bold;
+            fill: #1e293b;
+        }
+        .attr-ellipse {
+            fill: white;
+            stroke: #475569;
+            stroke-width: 1.8;
+            filter: drop-shadow(1px 2px 4px rgba(0,0,0,0.05));
+        }
+        .attr-ellipse.pk {
+            stroke: #dc2626;
+            stroke-width: 2.2;
+        }
+        .attr-text {
+            font-size: 13px;
+            fill: #334155;
+        }
+        .attr-text.pk {
+            font-weight: bold;
+            fill: #dc2626;
+        }
+        .rel-diamond {
+            fill: white;
+            stroke: #1e293b;
+            stroke-width: 2;
+            filter: drop-shadow(1px 2px 4px rgba(0,0,0,0.08));
+        }
+        .rel-text {
+            font-size: 15px;
+            font-weight: 600;
+            fill: #1e293b;
+        }
+        .line {
+            stroke: #334155;
+            stroke-width: 1.5;
+            fill: none;
+        }
+        .cardinality {
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .cardinality.one {
+            fill: #2563eb;
+        }
+        .cardinality.many {
+            fill: #dc2626;
+        }
+        .legend {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8fafc;
+            border-radius: 10px;
+        }
+        .legend h3 {
+            color: #1e293b;
+            margin-bottom: 15px;
+            font-size: 16px;
+        }
+        .legend-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .legend-item span {
+            color: #475569;
+            font-size: 14px;
+        }
+        .controls {
+            margin-top: 20px;
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+        .btn {
+            padding: 10px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-primary {
+            background: #2563eb;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #1d4ed8;
+        }
+        .btn-secondary {
+            background: #64748b;
+            color: white;
+        }
+        .btn-secondary:hover {
+            background: #475569;
+        }
+        .btn-success {
+            background: #16a34a;
+            color: white;
+        }
+        .btn-success:hover {
+            background: #15803d;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;div class="header"&gt;
+        &lt;h1&gt;旅游服务平台 数据库实体关系图&lt;/h1&gt;
+        &lt;p class="subtitle"&gt;规范版 - Chen氏表示法&lt;/p&gt;
+    &lt;/div&gt;
+
+    &lt;div class="container"&gt;
+        &lt;div class="canvas-wrapper"&gt;
+            &lt;svg id="erDiagram" width="1300" height="950" viewBox="0 0 1300 950"&gt;
+                &lt;defs&gt;
+                    &lt;!-- 定义一些样式 --&gt;
+                &lt;/defs&gt;
+
+                &lt;!-- ========== 实体定义 ========== --&gt;
+
+                &lt;!-- 用户实体 --&gt;
+                &lt;g id="user" class="entity" transform="translate(80, 100)"&gt;
+                    &lt;rect class="entity-rect" x="0" y="0" width="140" height="50" /&gt;
+                    &lt;text class="entity-title" x="70" y="32" text-anchor="middle"&gt;用户&lt;/text&gt;
+                    &lt;!-- 属性 --&gt;
+                    &lt;g transform="translate(-10, -70)"&gt;
+                        &lt;ellipse class="attr-ellipse pk" cx="40" cy="0" rx="40" ry="18"/&gt;
+                        &lt;text class="attr-text pk" x="40" y="5" text-anchor="middle"&gt;id&lt;/text&gt;
+                        &lt;line class="line" x1="40" y1="18" x2="70" y2="0"/&gt;
+                    &lt;/g&gt;
+                    &lt;g transform="translate(80, -70)"&gt;
+                        &lt;ellipse class="attr-ellipse" cx="40" cy="0" rx="50" ry="18"/&gt;
+                        &lt;text class="attr-text" x="40" y="5" text-anchor="middle"&gt;username&lt;/text&gt;
+                        &lt;line class="line" x1="40" y1="18" x2="70" y2="0"/&gt;
+                    &lt;/g&gt;
+                    &lt;g transform="translate(-30, 60)"&gt;
+                        &lt;ellipse class="attr-ellipse" cx="40" cy="0" rx="48" ry="18"/&gt;
+                        &lt;text class="attr-text" x="40" y="5" text-anchor="middle"&gt;password&lt;/text&gt;
+                        &lt;line class="line" x1="40" y1="-18" x2="70" y2="50"/&gt;
+                    &lt;/g&gt;
+                    &lt;g transform="translate(50, 60)"&gt;
+                        &lt;ellipse class="attr-ellipse" cx="40" cy="0" rx="38" ry="18"/&gt;
+                        &lt;text class="attr-text" x="40" y="5" text-anchor="middle"&gt;email&lt;/text&gt;
+                        &lt;line class="line" x1="40" y1="-18" x2="70" y2="50"/&gt;
+                    &lt;/g&gt;
+                    &lt;g transform="translate(120, 60)"&gt;
+                        &lt;ellipse class="attr-ellipse" cx="40" cy="0" rx="38" ry="18"/&gt;
+                        &lt;text class="attr-text" x="40" y="5" text-anchor="middle"&gt;phone&lt;/text&gt;
+                        &lt;line class="line" x1="40" y1="-18" x2="70" y2="50"/&gt;
+                    &lt;/g&gt;
+                &lt;/g&gt;
+
+                &lt;!-- 景点实体 --&gt;
+                &lt;g id="scenic" class="entity" transform="translate(1080, 100)"&gt;
+                    &lt;rect class="entity-rect" x="0" y="0" width="140" height="50" /&gt;
+                    &lt;text class="entity-title" x="70" y="32" text-anchor="middle"&gt;景点&lt;/text&gt;
+                    &lt;!-- 属性 --&gt;
+                    &lt;g transform="translate(-10, -70)"&gt;
+                        &lt;ellipse class="attr-ellipse pk" cx="40" cy="0" rx="40" ry="18"/&gt;
+                        &lt;text class="attr-text pk" x="40" y="5" text-anchor="middle"&gt;id&lt;/text&gt;
+                        &lt;line class="line" x1="40" y1="18" x2="70" y2="0"/&gt;
+                    &lt;/g&gt;
+                    &lt;g transform="translate(80, -70)"&gt;
+                        &lt;ellipse class="attr-ellipse" cx="40" cy="0" rx="40" ry="18"/&gt;
+                        &lt;text class="attr-text" x="40" y="5" text-anchor="middle"&gt;name&lt;/text&gt;
+                        &lt;line class="line" x1="40" y1="18" x2="70" y2="0"/&gt;
+                    &lt;/g&gt;
+                    &lt;g transform="translate(-30, 60)"&gt;
+                        &lt;ellipse class="attr-ellipse" cx="40" cy="0" rx="40" ry="18"/&gt;
+                        &lt;text class="attr-text" x="40" y="5" text-anchor="middle"&gt;price&lt;/text&gt;
+                        &lt;line class="line" x1="40" y1="-18" x2="70" y2="50"/&gt;
+                    &lt;/g&gt;
+                    &lt;g transform="translate(50, 60)"&gt;
+                        &lt;ellipse class="attr-ellipse" cx="40" cy="0" rx="35" ry="18"/&gt;
+                        &lt;text class="attr-text" x="40" y="5" text-anchor="middle"&gt;city&lt;/text&gt;
+                        &lt;line class="line" x1="40" y1="-18" x2="70" y2="50"/&gt;
+                    &lt;/g&gt;
+                    &lt;g transform="translate(120, 60)"&gt;
+                        &lt;ellipse class="attr-ellipse" cx="40" cy="0" rx="42" ry="18"/&gt;
+                        &lt;text class="attr-text" x="40" y="5" text-anchor="middle"&gt;rating&lt;/text&gt;
+                        &lt;line class="line" x1="40" y1="-18" x2="70" y2="50"/&gt;
+                    &lt;/g&gt;
+                &lt;/g&gt;
+
+                &lt;!-- 订单实体 --&gt;
+                &lt;g id="order" class="entity" transform="translate(580, 120)"&gt;
+                    &lt;rect class="entity-rect" x="0" y="0" width="140" height="50" /&gt;
+                    &lt;text class="entity-title" x="70" y="32" text-anchor="middle"&gt;订单&lt;/text&gt;
+                    &lt;!-- 属性 --&gt;
+                    &lt;g transform="translate(-10, -70)"&gt;
+                        &lt;ellipse class="attr-ellipse pk" cx="40" cy="0" rx="40" ry="18"/&gt;
+                        &lt;text class="attr-text pk" x="40" y="5" text-anchor="middle"&gt;id&lt;/text&gt;
+                        &lt;line class="line" x1="40" y1="18" x2="70" y2="0"/&gt;
+                    &lt;/g&gt;
+                    &lt;g transform="translate(80, -70)"&gt;
+                        &lt;ellipse class="attr-ellipse" cx="40" cy="0" rx="50" ry="18"/&gt;
+                        &lt;text class="attr-text" x="40" y="5" text-anchor="middle"&gt;user_id&lt;/text&gt;
+                        &lt;line class="line" x1="40" y1="18" x2="70" y2="0"/&gt;
+                    &lt;/g&gt;
+                    &lt;g transform="translate(-30, 60)"&gt;
+                        &lt;ellipse class="attr-ellipse" cx="40" cy="0" rx="60" ry="18"/&gt;
+                        &lt;text class="attr-text" x="40" y="5" text-anchor="middle"&gt;product_id&lt;/text&gt;
+                        &lt;line class="line" x1="40" y1="-18" x2="70" y2="50"/&gt;
+                    &lt;/g&gt;
+                    &lt;g transform="translate(50, 60)"&gt;
+                        &lt;ellipse class="attr-ellipse" cx="40" cy="0" rx="52" ry="18"/&gt;
+                        &lt;text class="attr-text" x="40" y="5" text-anchor="middle"&gt;order_no&lt;/text&gt;
+                        &lt;line class="line" x1="40" y1="-18" x2="70" y2="50"/&gt;
+                    &lt;/g&gt;
+                    &lt;g transform="translate(120, 60)"&gt;
+                        &lt;ellipse class="attr-ellipse" cx="40" cy="0" rx="62" ry="18"/&gt;
+                        &lt;text class="attr-text" x="40" y="5" text-anchor="middle"&gt;total_price&lt;/text&gt;
+                        &lt;line class="line" x1="40" y1="-18" x2="70" y2="50"/&gt;
+                    &lt;/g&gt;
+                &lt;/g&gt;
+
+                &lt;!-- 评论实体 --&gt;
+                &lt;g id="comment" class="entity" transform="translate(80, 680)"&gt;
+                    &lt;rect class="entity-rect" x="0" y="0" width="140" height="50" /&gt;
+                    &lt;text class="entity-title" x="70" y="32" text-anchor="middle"&gt;评论&lt;/text&gt;
+                    &lt;!-- 属性 --&gt;
+                    &lt;g transform="translate(-10, -70)"&gt;
+                        &lt;ellipse class="attr-ellipse pk" cx="40" cy="0" rx="40" ry="18"/&gt;
+                        &lt;text class="attr-text pk" x="40" y="5" text-anchor="middle"&gt;id&lt;/text&gt;
+                        &lt;line class="line" x1="40" y1="18" x2="70" y2="0"/&gt;
+                    &lt;/g&gt;
+                    &lt;g transform="translate(80, -70)"&gt;
+                        &lt;ellipse class="attr-ellipse" cx="40" cy="0" rx="50" ry="18"/&gt;
+                        &lt;text class="attr-text" x="40" y="5" text-anchor="middle"&gt;user_id&lt;/text&gt;
+                        &lt;line class="line" x1="40" y1="18" x2="70" y2="0"/&gt;
+                    &lt;/g&gt;
+                    &lt;g transform="translate(10, 60)"&gt;
+                        &lt;ellipse class="attr-ellipse" cx="40" cy="0" rx="58" ry="18"/&gt;
+                        &lt;text class="attr-text" x="40" y="5" text-anchor="middle"&gt;scenic_id&lt;/text&gt;
+                        &lt;line class="line" x1="40" y1="-18" x2="70" y2="50"/&gt;
+                    &lt;/g&gt;
+                    &lt;g transform="translate(90, 60)"&gt;
+                        &lt;ellipse class="attr-ellipse" cx="40" cy="0" rx="48" ry="18"/&gt;
+                        &lt;text class="attr-text" x="40" y="5" text-anchor="middle"&gt;content&lt;/text&gt;
+                        &lt;line class="line" x1="40" y1="-18" x2="70" y2="50"/&gt;
+                    &lt;/g&gt;
+                &lt;/g&gt;
+
+                &lt;!-- 用户足迹实体 --&gt;
+                &lt;g id="footprint" class="entity" transform="translate(1080, 680)"&gt;
+                    &lt;rect class="entity-rect" x="0" y="0" width="140" height="50" /&gt;
+                    &lt;text class="entity-title" x="70" y="32" text-anchor="middle"&gt;用户足迹&lt;/text&gt;
+                    &lt;!-- 属性 --&gt;
+                    &lt;g transform="translate(-10, -70)"&gt;
+                        &lt;ellipse class="attr-ellipse pk" cx="40" cy="0" rx="40" ry="18"/&gt;
+                        &lt;text class="attr-text pk" x="40" y="5" text-anchor="middle"&gt;id&lt;/text&gt;
+                        &lt;line class="line" x1="40" y1="18" x2="70" y2="0"/&gt;
+                    &lt;/g&gt;
+                    &lt;g transform="translate(80, -70)"&gt;
+                        &lt;ellipse class="attr-ellipse" cx="40" cy="0" rx="50" ry="18"/&gt;
+                        &lt;text class="attr-text" x="40" y="5" text-anchor="middle"&gt;user_id&lt;/text&gt;
+                        &lt;line class="line" x1="40" y1="18" x2="70" y2="0"/&gt;
+                    &lt;/g&gt;
+                    &lt;g transform="translate(10, 60)"&gt;
+                        &lt;ellipse class="attr-ellipse" cx="40" cy="0" rx="58" ry="18"/&gt;
+                        &lt;text class="attr-text" x="40" y="5" text-anchor="middle"&gt;scenic_id&lt;/text&gt;
+                        &lt;line class="line" x1="40" y1="-18" x2="70" y2="50"/&gt;
+                    &lt;/g&gt;
+                    &lt;g transform="translate(90, 60)"&gt;
+                        &lt;ellipse class="attr-ellipse" cx="40" cy="0" rx="58" ry="18"/&gt;
+                        &lt;text class="attr-text" x="40" y="5" text-anchor="middle"&gt;visit_time&lt;/text&gt;
+                        &lt;line class="line" x1="40" y1="-18" x2="70" y2="50"/&gt;
+                    &lt;/g&gt;
+                &lt;/g&gt;
+
+                &lt;!-- ========== 关系定义 ========== --&gt;
+
+                &lt;!-- 用户 - 下单 - 订单 --&gt;
+                &lt;g id="rel1"&gt;
+                    &lt;line class="line" x1="220" y1="125" x2="420" y2="125"/&gt;
+                    &lt;line class="line" x1="420" y1="125" x2="420" y2="145"/&gt;
+                    &lt;polygon class="rel-diamond" points="420,115 450,145 420,175 390,145"/&gt;
+                    &lt;text class="rel-text" x="420" y="150" text-anchor="middle"&gt;下单&lt;/text&gt;
+                    &lt;line class="line" x1="450" y1="145" x2="580" y2="145"/&gt;
+                    &lt;text class="cardinality one" x="270" y="118"&gt;1&lt;/text&gt;
+                    &lt;text class="cardinality many" x="530" y="118"&gt;N&lt;/text&gt;
+                &lt;/g&gt;
+
+                &lt;!-- 景点 - 被下单 - 订单 --&gt;
+                &lt;g id="rel2"&gt;
+                    &lt;line class="line" x1="1080" y1="125" x2="880" y2="125"/&gt;
+                    &lt;line class="line" x1="880" y1="125" x2="880" y2="185"/&gt;
+                    &lt;polygon class="rel-diamond" points="880,155 910,185 880,215 850,185"/&gt;
+                    &lt;text class="rel-text" x="880" y="190" text-anchor="middle"&gt;被下单&lt;/text&gt;
+                    &lt;line class="line" x1="850" y1="185" x2="720" y2="170"/&gt;
+                    &lt;text class="cardinality one" x="980" y="118"&gt;1&lt;/text&gt;
+                    &lt;text class="cardinality many" x="800" y="210"&gt;N&lt;/text&gt;
+                &lt;/g&gt;
+
+                &lt;!-- 用户 - 发表 - 评论 --&gt;
+                &lt;g id="rel3"&gt;
+                    &lt;line class="line" x1="220" y1="150" x2="220" y2="400"/&gt;
+                    &lt;polygon class="rel-diamond" points="220,370 250,400 220,430 190,400"/&gt;
+                    &lt;text class="rel-text" x="220" y="405" text-anchor="middle"&gt;发表&lt;/text&gt;
+                    &lt;line class="line" x1="220" y1="430" x2="220" y2="680"/&gt;
+                    &lt;text class="cardinality one" x="198" y="250"&gt;1&lt;/text&gt;
+                    &lt;text class="cardinality many" x="198" y="560"&gt;N&lt;/text&gt;
+                &lt;/g&gt;
+
+                &lt;!-- 景点 - 被评论 - 评论 --&gt;
+                &lt;g id="rel4"&gt;
+                    &lt;line class="line" x1="1100" y1="150" x2="1100" y2="420"/&gt;
+                    &lt;polygon class="rel-diamond" points="1100,390 1130,420 1100,450 1070,420"/&gt;
+                    &lt;text class="rel-text" x="1100" y="425" text-anchor="middle"&gt;被评论&lt;/text&gt;
+                    &lt;line class="line" x1="1100" y1="450" x2="1100" y2="580"/&gt;
+                    &lt;line class="line" x1="1100" y1="580" x2="220" y2="680"/&gt;
+                    &lt;text class="cardinality one" x="1078" y="260"&gt;1&lt;/text&gt;
+                    &lt;text class="cardinality many" x="650" y="640"&gt;N&lt;/text&gt;
+                &lt;/g&gt;
+
+                &lt;!-- 用户 - 留下 - 用户足迹 --&gt;
+                &lt;g id="rel5"&gt;
+                    &lt;line class="line" x1="150" y1="150" x2="150" y2="500"/&gt;
+                    &lt;polygon class="rel-diamond" points="150,470 180,500 150,530 120,500"/&gt;
+                    &lt;text class="rel-text" x="150" y="505" text-anchor="middle"&gt;留下&lt;/text&gt;
+                    &lt;line class="line" x1="180" y1="500" x2="1150" y2="705"/&gt;
+                    &lt;text class="cardinality one" x="128" y="310"&gt;1&lt;/text&gt;
+                    &lt;text class="cardinality many" x="700" y="620"&gt;N&lt;/text&gt;
+                &lt;/g&gt;
+
+                &lt;!-- 景点 - 被访问 - 用户足迹 --&gt;
+                &lt;g id="rel6"&gt;
+                    &lt;line class="line" x1="1150" y1="150" x2="1150" y2="705"/&gt;
+                    &lt;text class="cardinality one" x="1128" y="390"&gt;1&lt;/text&gt;
+                    &lt;text class="cardinality many" x="1128" y="620"&gt;N&lt;/text&gt;
+                    &lt;polygon class="rel-diamond" points="1150,645 1180,675 1150,705 1120,675"/&gt;
+                    &lt;text class="rel-text" x="1150" y="680" text-anchor="middle"&gt;被访问&lt;/text&gt;
+                &lt;/g&gt;
+
+            &lt;/svg&gt;
+        &lt;/div&gt;
+
+        &lt;div class="legend"&gt;
+            &lt;h3&gt;图例说明&lt;/h3&gt;
+            &lt;div class="legend-items"&gt;
+                &lt;div class="legend-item"&gt;
+                    &lt;svg width="60" height="40"&gt;
+                        &lt;rect x="5" y="5" width="50" height="30" rx="4" fill="white" stroke="#1e293b" stroke-width="2"/&gt;
+                    &lt;/svg&gt;
+                    &lt;span&gt;实体 (Entity)&lt;/span&gt;
+                &lt;/div&gt;
+                &lt;div class="legend-item"&gt;
+                    &lt;svg width="60" height="40"&gt;
+                        &lt;ellipse cx="30" cy="20" rx="25" ry="12" fill="white" stroke="#475569" stroke-width="1.5"/&gt;
+                    &lt;/svg&gt;
+                    &lt;span&gt;属性 (Attribute)&lt;/span&gt;
+                &lt;/div&gt;
+                &lt;div class="legend-item"&gt;
+                    &lt;svg width="60" height="40"&gt;
+                        &lt;polygon points="30,5 50,20 30,35 10,20" fill="white" stroke="#1e293b" stroke-width="1.5"/&gt;
+                    &lt;/svg&gt;
+                    &lt;span&gt;关系 (Relationship)&lt;/span&gt;
+                &lt;/div&gt;
+                &lt;div class="legend-item"&gt;
+                    &lt;svg width="60" height="40"&gt;
+                        &lt;ellipse cx="30" cy="20" rx="25" ry="12" fill="white" stroke="#dc2626" stroke-width="2"/&gt;
+                    &lt;/svg&gt;
+                    &lt;span&gt;主键 (Primary Key)&lt;/span&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+
+        &lt;div class="controls"&gt;
+            &lt;button class="btn btn-primary" onclick="downloadSVG()"&gt;下载 SVG&lt;/button&gt;
+            &lt;button class="btn btn-success" onclick="downloadPNG()"&gt;下载 PNG&lt;/button&gt;
+            &lt;button class="btn btn-secondary" onclick="resetZoom()"&gt;重置视图&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+        function downloadSVG() {
+            const svg = document.getElementById('erDiagram');
+            const serializer = new XMLSerializer();
+            const svgString = serializer.serializeToString(svg);
+            const blob = new Blob([svgString], { type: 'image/svg+xml' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'er-diagram-pro.svg';
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        function downloadPNG() {
+            const svg = document.getElementById('erDiagram');
+            const canvas = document.createElement('canvas');
+            canvas.width = 1300;
+            canvas.height = 950;
+            const ctx = canvas.getContext('2d');
+            
+            const serializer = new XMLSerializer();
+            const svgString = serializer.serializeToString(svg);
+            const img = new Image();
+            img.onload = function() {
+                ctx.fillStyle = 'white';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0);
+                const pngUrl = canvas.toDataURL('image/png');
+                const a = document.createElement('a');
+                a.href = pngUrl;
+                a.download = 'er-diagram-pro.png';
+                a.click();
+            };
+            img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(svgString)));
+        }
+
+        function resetZoom() {
+            const svg = document.getElementById('erDiagram');
+            svg.setAttribute('viewBox', '0 0 1300 950');
+        }
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;

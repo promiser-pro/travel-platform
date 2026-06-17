@@ -1,0 +1,7 @@
+package com.travel.mapper;
+
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.travel.entity.Restaurant;
+
+public interface RestaurantMapper extends BaseMapper<Restaurant> {
+}

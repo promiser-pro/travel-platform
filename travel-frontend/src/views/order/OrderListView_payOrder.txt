@@ -1,0 +1,35 @@
+// 方法
+const payOrder = async (orderId) => {
+  try {
+    const order = orderStore.orders.find(o => o.id === orderId)
+    if (!order) {
+      showToast('订单不存在', 'error')
+      return
+    }
+    
+    await orderStore.payOrder(orderId)
+    
+    const voucherCode = 'VCH' + Date.now().toString(36).toUpperCase()
+    const redeemCode = 'RDM' + Math.random().toString(36).substr(2, 8).toUpperCase()
+    
+    await loadOrders()
+    
+    showToast(`支付成功！凭证号: ${voucherCode}，兑换码: ${redeemCode}`, 'success')
+  } catch (error) {
+    console.error('支付失败:', error)
+    showToast(error.userMessage || '支付失败，请重试', 'error')
+  }
+}
+
+const cancelOrder = async (orderId) => {
+  if (!confirm('确定要取消该订单吗？')) return
+  
+  try {
+    await orderStore.cancelOrder(orderId)
+    await loadOrders()
+    showToast('订单已取消')
+  } catch (error) {
+    console.error('取消订单失败:', error)
+    showToast(error.userMessage || '取消失败，请重试', 'error')
+  }
+}

@@ -1,0 +1,436 @@
+/* 旅游行家网站全局字体特效 */
+
+/* 基础变量 */
+:root {
+  --primary-color: #f59e0b;
+  --secondary-color: #ec4899;
+  --accent-color: #fbbf24;
+  --text-color: #d4a373;
+  --text-light: #ffffff;
+  --bg-color: #1e140f;
+}
+
+/* 动画定义 */
+
+/* 霓虹呼吸效果 */
+@keyframes neonPulse {
+  0% {
+    text-shadow: 0 0 2px var(--primary-color), 0 0 4px var(--primary-color);
+  }
+  100% {
+    text-shadow: 0 0 6px var(--primary-color), 0 0 12px var(--secondary-color), 0 0 20px var(--secondary-color);
+  }
+}
+
+/* 流光扫过效果 */
+@keyframes shine {
+  0% {
+    background-position: -100% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* 扫描光效 */
+@keyframes scan {
+  0% {
+    top: -10%;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+/* 光晕扩散 */
+@keyframes glowExpand {
+  0% {
+    box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.3);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(245, 158, 11, 0);
+  }
+}
+
+/* 入场动画 - 淡入上浮 */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 呼吸效果 */
+@keyframes breathe {
+  0% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* 打字机效果 */
+@keyframes typewriter {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+/* 光标闪烁 */
+@keyframes blink {
+  from, to {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+/* 老式胶片颗粒动画 */
+@keyframes filmGrain {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(1px, 1px);
+  }
+}
+
+/* 扫描线动画 */
+@keyframes scanLines {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+/* 墨水渗开效果 */
+@keyframes inkSpread {
+  0% {
+    filter: url(#ink-0);
+  }
+  50% {
+    filter: url(#ink-1);
+  }
+  100% {
+    filter: url(#ink-0);
+  }
+}
+
+/* 光效类 */
+
+/* 霓虹光效 */
+.text-neon {
+  color: var(--text-light);
+  text-shadow: 0 0 5px var(--primary-color), 0 0 10px var(--primary-color), 0 0 20px var(--secondary-color), 0 0 30px var(--secondary-color);
+  animation: neonPulse 1.5s ease-in-out infinite alternate;
+}
+
+/* 流光光效 */
+.text-shine {
+  background: linear-gradient(90deg, var(--text-light), var(--primary-color), var(--text-light));
+  background-size: 200% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: shine 2s linear infinite;
+}
+
+/* 扫描光效 */
+.text-scan {
+  position: relative;
+  display: inline-block;
+}
+
+.text-scan::after {
+  content: '';
+  position: absolute;
+  top: -10%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+  animation: scan 2s ease-in-out infinite;
+}
+
+/* 光晕扩散（悬停） */
+.text-glow-hover:hover {
+  animation: glowExpand 0.6s ease-out;
+  color: var(--accent-color);
+}
+
+/* 动效类 */
+
+/* 入场动画 */
+.text-fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+}
+
+/* 延迟入场动画 */
+.text-fade-in-delay-1 {
+  animation-delay: 0.1s;
+}
+
+.text-fade-in-delay-2 {
+  animation-delay: 0.2s;
+}
+
+.text-fade-in-delay-3 {
+  animation-delay: 0.3s;
+}
+
+.text-fade-in-delay-4 {
+  animation-delay: 0.4s;
+}
+
+.text-fade-in-delay-5 {
+  animation-delay: 0.5s;
+}
+
+/* 悬停微动 */
+.text-hover-lift:hover {
+  transform: translateY(-2px);
+  color: var(--accent-color);
+  transition: all 0.2s ease;
+}
+
+/* 呼吸效果 */
+.text-breathe {
+  animation: breathe 3s ease-in-out infinite alternate;
+}
+
+/* 打字机效果 */
+.text-typewriter {
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid var(--primary-color);
+  animation: typewriter 3s steps(40, end), blink 0.7s step-end infinite;
+}
+
+/* 闪烁效果 */
+.text-blink {
+  animation: blink 0.5s step-end infinite;
+}
+
+/* 历史特效类 */
+
+/* 老式胶片颗粒 */
+.text-film-grain {
+  position: relative;
+}
+
+.text-film-grain::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.15;
+  mix-blend-mode: overlay;
+  animation: filmGrain 0.1s steps(2) infinite;
+  pointer-events: none;
+}
+
+/* 打字机残影 */
+.text-typewriter-ghost {
+  position: relative;
+}
+
+.text-typewriter-ghost::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 2px;
+  color: var(--primary-color);
+  opacity: 0.3;
+  filter: blur(2px);
+  pointer-events: none;
+}
+
+/* 墨水渗开效果 */
+.text-ink {
+  animation: inkSpread 4s ease-in-out infinite;
+}
+
+/* 老式屏幕扫描线 */
+.text-crt {
+  position: relative;
+}
+
+.text-crt::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.1),
+    rgba(0, 0, 0, 0.1) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  animation: scanLines 8s linear infinite;
+  pointer-events: none;
+}
+
+/* 场景组合类 */
+
+/* 首页大标题 */
+.text-hero-title {
+  color: var(--text-light);
+  text-shadow: 0 0 5px var(--primary-color), 0 0 10px var(--primary-color), 0 0 20px var(--secondary-color), 0 0 30px var(--secondary-color);
+  animation: neonPulse 1.5s ease-in-out infinite alternate, fadeInUp 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+}
+
+/* 页面模块标题 */
+.text-section-title {
+  color: var(--text-light);
+  transition: all 0.3s ease;
+}
+
+.text-section-title:hover {
+  text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color);
+  transform: translateY(-2px);
+}
+
+/* 正文段落 */
+.text-body {
+  color: var(--text-color);
+  animation: breathe 4s ease-in-out infinite alternate;
+}
+
+/* 导航栏链接 */
+.text-nav-link {
+  color: var(--text-light);
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.text-nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+  transition: width 0.3s ease;
+}
+
+.text-nav-link:hover {
+  color: var(--accent-color);
+  transform: translateY(-2px);
+}
+
+.text-nav-link:hover::after {
+  width: 100%;
+}
+
+/* 按钮文字 */
+.text-button {
+  color: var(--text-light);
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.text-button:hover {
+  text-shadow: 0 0 10px var(--primary-color), 0 0 20px var(--primary-color);
+  animation: neonPulse 1s ease-in-out infinite alternate;
+}
+
+/* 副标题/标语 */
+.text-slogan {
+  color: var(--text-light);
+  position: relative;
+  display: inline-block;
+}
+
+.text-slogan::after {
+  content: '';
+  position: absolute;
+  top: -10%;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+  animation: scan 3s ease-in-out infinite;
+}
+
+/* 倒计时/警告 */
+.text-warning {
+  color: var(--primary-color);
+  font-weight: 700;
+  animation: blink 0.5s step-end infinite;
+}
+
+/* 特殊艺术字 */
+.text-artistic {
+  background: linear-gradient(90deg, var(--text-light), var(--primary-color), var(--secondary-color), var(--text-light));
+  background-size: 300% auto;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: shine 3s linear infinite, fadeInUp 0.8s cubic-bezier(0.2, 0.9, 0.4, 1.1) forwards;
+  filter: url(#ink-0);
+}
+
+/* 性能优化 */
+@media (prefers-reduced-motion: reduce) {
+  .text-neon,
+  .text-shine,
+  .text-scan,
+  .text-fade-in,
+  .text-breathe,
+  .text-typewriter,
+  .text-blink,
+  .text-film-grain::before,
+  .text-crt::before,
+  .text-hero-title,
+  .text-body,
+  .text-slogan::after,
+  .text-warning,
+  .text-artistic {
+    animation: none;
+  }
+  
+  .text-fade-in {
+    opacity: 1;
+    transform: none;
+  }
+  
+  .text-typewriter {
+    border-right: none;
+    white-space: normal;
+  }
+}
+
+/* 移动端优化 */
+@media (max-width: 768px) {
+  .text-neon {
+    text-shadow: 0 0 3px var(--primary-color), 0 0 6px var(--primary-color);
+  }
+  
+  .text-shine {
+    animation-duration: 3s;
+  }
+  
+  .text-film-grain::before {
+    opacity: 0.1;
+  }
+}

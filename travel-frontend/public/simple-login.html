@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background-color: #f0f0f0;
+    }
+    .login-container {
+      background-color: white;
+      padding: 20px;
+      border-radius: 5px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .login-container h2 {
+      text-align: center;
+    }
+    .login-container div {
+      margin-bottom: 10px;
+    }
+    .login-container button {
+      margin-top: 10px;
+      padding: 5px 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="login-container">
+    <h2>登录</h2>
+    <div>
+      <label>用户名: <input type="text" id="username" value="testuser"></label>
+    </div>
+    <div>
+      <label>密码: <input type="password" id="password" value="123456"></label>
+    </div>
+    <button onclick="login()">登录</button>
+    <div id="message"></div>
+  </div>
+
+  <script>
+    function login() {
+      console.log('登录按钮被点击');
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+      console.log('用户名:', username);
+      console.log('密码:', password);
+      document.getElementById('message').textContent = '正在登录...';
+      
+      fetch('http://localhost:8082/api/auth/login', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          username: username,
+          password: password
+        })
+      })
+      .then(response => {
+        console.log('响应状态:', response.status);
+        return response.json();
+      })
+      .then(data => {
+        console.log('响应数据:', data);
+        if (data.success) {
+          document.getElementById('message').textContent = '登录成功！';
+          alert('登录成功！');
+          localStorage.setItem('token', data.token);
+          window.parent.location.href = '/';
+        } else {
+          document.getElementById('message').textContent = '登录失败: ' + data.message;
+          alert('登录失败: ' + data.message);
+        }
+      })
+      .catch(error => {
+        console.error('错误:', error);
+        document.getElementById('message').textContent = '网络错误';
+        alert('网络错误');
+      });
+    }
+  </script>
+</body>
+</html>

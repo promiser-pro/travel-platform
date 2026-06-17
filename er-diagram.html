@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旅游服务平台数据库ER图</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "SimHei", sans-serif;
+            background-color: #f5f7fa;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1600px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 14px;
+        }
+
+        .er-diagram {
+            position: relative;
+            width: 1500px;
+            height: 950px;
+            margin: 0 auto;
+            background-color: #fafbfc;
+            border: 1px solid #e8e8e8;
+            border-radius: 6px;
+        }
+
+        svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .entity {
+            position: absolute;
+            background-color: white;
+            border: 2px solid #4a90e2;
+            border-radius: 4px;
+            min-width: 180px;
+            z-index: 10;
+        }
+
+        .entity-header {
+            background-color: #4a90e2;
+            color: white;
+            padding: 8px 12px;
+            font-weight: bold;
+            font-size: 14px;
+            text-align: center;
+            border-bottom: 2px solid #4a90e2;
+        }
+
+        .entity-body {
+            padding: 8px 12px;
+        }
+
+        .field {
+            padding: 4px 0;
+            font-size: 12px;
+            color: #333;
+        }
+
+        .field.pk {
+            text-decoration: underline;
+            font-weight: bold;
+            color: #d32f2f;
+        }
+
+        .field.fk {
+            font-style: italic;
+            color: #1976d2;
+        }
+
+        .field-type {
+            color: #999;
+            font-size: 11px;
+            margin-left: 6px;
+        }
+
+        .cardinality {
+            position: absolute;
+            background-color: white;
+            border: 1px solid #666;
+            border-radius: 4px;
+            padding: 2px 8px;
+            font-size: 12px;
+            font-weight: bold;
+            z-index: 20;
+        }
+
+        .legend {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #fafbfc;
+            border: 1px solid #e8e8e8;
+            border-radius: 6px;
+        }
+
+        .legend h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .legend-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #333;
+        }
+
+        .legend-symbol {
+            width: 40px;
+            height: 25px;
+            border: 2px solid #4a90e2;
+            border-radius: 4px;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+        }
+
+        .legend-pk {
+            width: 15px;
+            height: 15px;
+            border-bottom: 2px solid #d32f2f;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            text-decoration: underline;
+            color: #d32f2f;
+            font-weight: bold;
+        }
+
+        .legend-fk {
+            width: 15px;
+            height: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            color: #1976d2;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>旅游服务平台数据库实体关系图 (ER图)</h1>
+        <p class="subtitle">Entity-Relationship Diagram for Tourism Service Platform</p>
+        
+        <div class="er-diagram" id="erDiagram">
+            <svg id="connections" width="1500" height="950"></svg>
+            
+            <!-- 用户实体 -->
+            <div class="entity" id="user" style="top: 60px; left: 80px;">
+                <div class="entity-header">用户 (User)</div>
+                <div class="entity-body">
+                    <div class="field pk">id <span class="field-type">PK</span></div>
+                    <div class="field">username <span class="field-type">varchar(50)</span></div>
+                    <div class="field">password <span class="field-type">varchar(255)</span></div>
+                    <div class="field">email <span class="field-type">varchar(100)</span></div>
+                    <div class="field">phone <span class="field-type">varchar(20)</span></div>
+                    <div class="field">role <span class="field-type">varchar(20)</span></div>
+                    <div class="field">status <span class="field-type">tinyint</span></div>
+                    <div class="field">created_at <span class="field-type">datetime</span></div>
+                </div>
+            </div>
+
+            <!-- 景点实体 -->
+            <div class="entity" id="scenic" style="top: 60px; right: 80px;">
+                <div class="entity-header">景点 (ScenicSpot)</div>
+                <div class="entity-body">
+                    <div class="field pk">id <span class="field-type">PK</span></div>
+                    <div class="field">name <span class="field-type">varchar(100)</span></div>
+                    <div class="field">price <span class="field-type">decimal(10,2)</span></div>
+                    <div class="field">city <span class="field-type">varchar(50)</span></div>
+                    <div class="field">address <span class="field-type">varchar(255)</span></div>
+                    <div class="field">latitude <span class="field-type">decimal(10,6)</span></div>
+                    <div class="field">longitude <span class="field-type">decimal(10,6)</span></div>
+                    <div class="field">rating <span class="field-type">decimal(2,1)</span></div>
+                    <div class="field">status <span class="field-type">tinyint</span></div>
+                </div>
+            </div>
+
+            <!-- 订单实体 -->
+            <div class="entity" id="order" style="top: 180px; left: 50%; transform: translateX(-50%);">
+                <div class="entity-header">订单 (Orders)</div>
+                <div class="entity-body">
+                    <div class="field pk">id <span class="field-type">PK</span></div>
+                    <div class="field fk">user_id <span class="field-type">FK</span></div>
+                    <div class="field fk">product_id <span class="field-type">FK</span></div>
+                    <div class="field">order_no <span class="field-type">varchar(50)</span></div>
+                    <div class="field">total_price <span class="field-type">decimal(10,2)</span></div>
+                    <div class="field">status <span class="field-type">varchar(20)</span></div>
+                    <div class="field">created_at <span class="field-type">datetime</span></div>
+                </div>
+            </div>
+
+            <!-- 评论实体 -->
+            <div class="entity" id="comment" style="top: 500px; left: 120px;">
+                <div class="entity-header">评论 (Comment)</div>
+                <div class="entity-body">
+                    <div class="field pk">id <span class="field-type">PK</span></div>
+                    <div class="field fk">user_id <span class="field-type">FK</span></div>
+                    <div class="field fk">scenic_id <span class="field-type">FK</span></div>
+                    <div class="field">content <span class="field-type">text</span></div>
+                    <div class="field">rating <span class="field-type">decimal(2,1)</span></div>
+                    <div class="field">status <span class="field-type">tinyint</span></div>
+                    <div class="field">created_at <span class="field-type">datetime</span></div>
+                </div>
+            </div>
+
+            <!-- 足迹实体 -->
+            <div class="entity" id="footprint" style="top: 500px; right: 120px;">
+                <div class="entity-header">用户足迹 (UserFootprint)</div>
+                <div class="entity-body">
+                    <div class="field pk">id <span class="field-type">PK</span></div>
+                    <div class="field fk">user_id <span class="field-type">FK</span></div>
+                    <div class="field fk">scenic_id <span class="field-type">FK</span></div>
+                    <div class="field">visit_time <span class="field-type">datetime</span></div>
+                    <div class="field">create_time <span class="field-type">datetime</span></div>
+                </div>
+            </div>
+
+            <!-- 徽章实体 -->
+            <div class="entity" id="badge" style="top: 400px; left: 80px;">
+                <div class="entity-header">用户徽章 (UserBadge)</div>
+                <div class="entity-body">
+                    <div class="field pk">id <span class="field-type">PK</span></div>
+                    <div class="field fk">user_id <span class="field-type">FK</span></div>
+                    <div class="field">badge_type <span class="field-type">varchar(50)</span></div>
+                    <div class="field">badge_name <span class="field-type">varchar(100)</span></div>
+                    <div class="field">earned_time <span class="field-type">datetime</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="legend">
+            <h3>图例说明 (Legend)</h3>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <div class="legend-symbol">实体</div>
+                    <span>实体 (Entity)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-pk">id</div>
+                    <span>主键 (Primary Key)</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-fk">id</div>
+                    <span>外键 (Foreign Key)</span>
+                </div>
+                <div class="legend-item">
+                    <span style="font-weight: bold;">1</span>
+                    <span>基数: 一个</span>
+                </div>
+                <div class="legend-item">
+                    <span style="font-weight: bold;">N</span>
+                    <span>基数: 多个</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function drawConnections() {
+            const svg = document.getElementById('connections');
+            
+            const connections = [
+                // 用户 → 订单 (1:N)
+                {
+                    from: {x: 260, y: 115},
+                    to: {x: 485, y: 180},
+                    color: '#4a90e2',
+                    cardFrom: {text: '1', x: 320, y: 105},
+                    cardTo: {text: 'N', x: 460, y: 170}
+                },
+                // 景点 → 订单 (1:N)
+                {
+                    from: {x: 1240, y: 115},
+                    to: {x: 1015, y: 180},
+                    color: '#4a90e2',
+                    cardFrom: {text: '1', x: 1180, y: 105},
+                    cardTo: {text: 'N', x: 1040, y: 170}
+                },
+                // 用户 → 评论 (1:N)
+                {
+                    from: {x: 260, y: 310},
+                    to: {x: 335, y: 500},
+                    color: '#4a90e2',
+                    cardFrom: {text: '1', x: 320, y: 300},
+                    cardTo: {text: 'N', x: 310, y: 490}
+                },
+                // 景点 → 评论 (1:N)
+                {
+                    from: {x: 1240, y: 310},
+                    to: {x: 1165, y: 500},
+                    color: '#4a90e2',
+                    cardFrom: {text: '1', x: 1180, y: 300},
+                    cardTo: {text: 'N', x: 1190, y: 490}
+                },
+                // 用户 → 足迹 (1:N)
+                {
+                    from: {x: 260, y: 270},
+                    to: {x: 905, y: 500},
+                    color: '#4a90e2',
+                    cardFrom: {text: '1', x: 320, y: 260},
+                    cardTo: {text: 'N', x: 880, y: 490}
+                },
+                // 景点 → 足迹 (1:N)
+                {
+                    from: {x: 1240, y: 270},
+                    to: {x: 895, y: 500},
+                    color: '#4a90e2',
+                    cardFrom: {text: '1', x: 1180, y: 260},
+                    cardTo: {text: 'N', x: 920, y: 490}
+                },
+                // 用户 → 徽章 (1:N)
+                {
+                    from: {x: 260, y: 230},
+                    to: {x: 260, y: 400},
+                    color: '#4a90e2',
+                    cardFrom: {text: '1', x: 320, y: 220},
+                    cardTo: {text: 'N', x: 320, y: 410}
+                }
+            ];
+
+            let svgContent = '';
+
+            connections.forEach(conn => {
+                // 绘制正交连线
+                const path = drawOrthogonalLine(conn.from, conn.to, conn.color);
+                svgContent += path;
+                
+                // 绘制基数标注
+                svgContent += drawCardinality(conn.cardFrom, '#4a90e2');
+                svgContent += drawCardinality(conn.cardTo, '#4a90e2');
+            });
+
+            svg.innerHTML = svgContent;
+        }
+
+        function drawOrthogonalLine(from, to, color) {
+            let pathD = '';
+            
+            if (from.x !== to.x && from.y !== to.y) {
+                const midX = (from.x < to.x) ? from.x + 50 : to.x + 50;
+                if (from.y < to.y) {
+                    pathD = `M ${from.x} ${from.y} L ${midX} ${from.y} L ${midX} ${to.y} L ${to.x} ${to.y}`;
+                } else {
+                    pathD = `M ${from.x} ${from.y} L ${midX} ${from.y} L ${midX} ${to.y} L ${to.x} ${to.y}`;
+                }
+            } else if (from.x === to.x) {
+                pathD = `M ${from.x} ${from.y} L ${to.x} ${to.y}`;
+            } else {
+                pathD = `M ${from.x} ${from.y} L ${to.x} ${to.y}`;
+            }
+
+            return `
+                <line x1="${from.x}" y1="${from.y}" x2="${to.x}" y2="${to.y}" 
+                      stroke="${color}" stroke-width="2" stroke-linecap="round"/>
+                <circle cx="${from.x}" cy="${from.y}" r="4" fill="${color}"/>
+                <circle cx="${to.x}" cy="${to.y}" r="4" fill="${color}"/>
+            `;
+        }
+
+        function drawCardinality(card, color) {
+            return `
+                <rect x="${card.x - 14}" y="${card.y - 10}" width="28" height="20" rx="3" 
+                      fill="white" stroke="${color}" stroke-width="1"/>
+                <text x="${card.x}" y="${card.y + 4}" text-anchor="middle" 
+                      font-size="12" font-weight="bold" fill="#333">${card.text}</text>
+            `;
+        }
+
+        // 页面加载完成后绘制连线
+        window.addEventListener('load', function() {
+            drawConnections();
+        });
+    </script>
+</body>
+</html>

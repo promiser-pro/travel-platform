@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.travel.mapper.ProductMapper">
+    
+    <select id="getProducts" resultType="com.travel.entity.Product">
+        SELECT * FROM products
+        <where>
+            <if test="type != null">
+                AND type = #{type}
+            </if>
+            AND status = 1
+        </where>
+        ORDER BY created_at DESC
+        LIMIT #{offset}, #{limit}
+    </select>
+    
+    <select id="getProductCount" resultType="int">
+        SELECT COUNT(*) FROM products
+        <where>
+            <if test="type != null">
+                AND type = #{type}
+            </if>
+            AND status = 1
+        </where>
+    </select>
+    
+    <select id="getProductBySlug" resultType="com.travel.entity.Product">
+        SELECT * FROM products WHERE slug = #{slug}
+    </select>
+    
+    <select id="getProductById" resultType="com.travel.entity.Product">
+        SELECT * FROM products WHERE id = #{id}
+    </select>
+    
+    <select id="getRelatedProducts" resultType="com.travel.entity.Product">
+        SELECT * FROM products
+        WHERE type = #{type}
+        AND id != #{id}
+        AND status = 1
+        ORDER BY RAND()
+        LIMIT #{limit}
+    </select>
+    
+    <select id="getNearbyHotels" resultType="com.travel.entity.Product">
+        SELECT * FROM products
+        WHERE type = 'hotel'
+        AND city = #{city}
+        AND status = 1
+        ORDER BY rating DESC, review_count DESC
+        LIMIT #{limit}
+    </select>
+    
+    <select id="getNearbyRestaurants" resultType="com.travel.entity.Product">
+        SELECT * FROM products
+        WHERE type = 'restaurant'
+        AND city = #{city}
+        AND status = 1
+        ORDER BY rating DESC, review_count DESC
+        LIMIT #{limit}
+    </select>
+    
+    <select id="getRelatedTours" resultType="com.travel.entity.Product">
+        SELECT * FROM products
+        WHERE type = 'tour'
+        AND city = #{city}
+        AND status = 1
+        ORDER BY rating DESC, review_count DESC
+        LIMIT #{limit}
+    </select>
+    
+    <!-- 扣减库存 -->
+    <update id="deductStock">
+        UPDATE products 
+        SET stock = stock - #{quantity}, 
+            sold_count = sold_count + #{quantity},
+            version = version + 1,
+            updated_at = NOW()
+        WHERE id = #{id} 
+        AND stock >= #{quantity}
+        AND version = #{version}
+    </update>
+    
+    <!-- 恢复库存 -->
+    <update id="restoreStock">
+        UPDATE products 
+        SET stock = stock + #{quantity}, 
+            sold_count = sold_count - #{quantity},
+            version = version + 1,
+            updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+    
+    <!-- 增加销量 -->
+    <update id="increaseSoldCount">
+        UPDATE products 
+        SET sold_count = sold_count + #{quantity},
+            updated_at = NOW()
+        WHERE id = #{id}
+    </update>
+    
+    <!-- 获取热门产品 -->
+    <select id="getHotProducts" resultType="com.travel.entity.Product">
+        SELECT * FROM products
+        <where>
+            <if test="type != null">
+                AND type = #{type}
+            </if>
+            AND status = 1
+        </where>
+        ORDER BY rating DESC, review_count DESC
+        LIMIT #{limit}
+    </select>
+
+    <!-- 获取热门景点（按地区） -->
+    <select id="getHotAttractionsByRegion" resultType="com.travel.entity.Product">
+        SELECT * FROM products
+        WHERE type = #{type}
+        AND status = 1
+        <if test="region == 'domestic'">
+            AND country = '中国'
+        </if>
+        <if test="region == 'international'">
+            AND country != '中国'
+        </if>
+        ORDER BY rating DESC, review_count DESC
+        LIMIT #{limit}
+    </select>
+
+    <!-- 获取热门产品（支持 region 参数） -->
+    <select id="getHotProductsByRegion" resultType="com.travel.entity.Product">
+        SELECT * FROM products
+        WHERE type = #{type}
+        AND status = 1
+        <if test="region == 'domestic'">
+            AND country = '中国'
+        </if>
+        <if test="region == 'international'">
+            AND country != '中国'
+        </if>
+        ORDER BY rating DESC, review_count DESC
+        LIMIT #{limit}
+    </select>
+</mapper>

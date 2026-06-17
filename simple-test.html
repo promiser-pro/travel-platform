@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>简单测试</title>
+</head>
+<body>
+    <h1>简单测试</h1>
+    <button id="test-btn">点击测试</button>
+    <p id="message">Hello World</p>
+
+    <script>
+        console.log('页面加载完成');
+        
+        document.getElementById('test-btn').addEventListener('click', function() {
+            console.log('按钮被点击了！');
+            alert('按钮被点击了！');
+            document.getElementById('message').textContent = 'Button clicked!';
+        });
+    </script>
+</body>
+</html>

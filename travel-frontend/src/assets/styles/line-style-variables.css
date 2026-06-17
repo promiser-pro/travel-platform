@@ -1,0 +1,488 @@
+/* 旅游行家 - 全局线条风格设计变量 */
+/* 极简·白暖色调·线条艺术 */
+
+:root {
+  /* ===== 核心色彩系统 ===== */
+  
+  /* 背景色 */
+  --bg-body: #fef7e8;
+  --bg-body-gradient: linear-gradient(145deg, #fef7e8, #fdf0e0);
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-bg-solid: #ffffff;
+  
+  /* 线条色阶 */
+  --line-light: #e5d9c6;
+  --line-mid: #d4b68a;
+  --line-accent: #b87c4f;
+  --line-dark: #8b7355;
+  
+  /* 文字色 */
+  --text-dark: #4a3b2c;
+  --text-mid: #8b7355;
+  --text-light: #c0a080;
+  --text-white: #ffffff;
+  
+  /* 状态色 */
+  --error: #d9534f;
+  --success: #5cb85c;
+  --warning: #f0ad4e;
+  --info: #5bc0de;
+  
+  /* ===== 线条系统 ===== */
+  
+  /* 边框宽度 */
+  --border-width-thin: 0.5px;
+  --border-width-normal: 1px;
+  --border-width-thick: 1.5px;
+  --border-width-heavy: 2px;
+  
+  /* 边框样式 */
+  --border-solid: solid;
+  --border-dashed: dashed;
+  --border-dotted: dotted;
+  
+  /* 圆角 */
+  --radius-none: 0;
+  --radius-sm: 4px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-full: 50%;
+  
+  /* ===== 间距系统 ===== */
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+  --space-3xl: 64px;
+  
+  /* ===== 字体系统 ===== */
+  --font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;
+  --font-size-xs: 12px;
+  --font-size-sm: 14px;
+  --font-size-base: 16px;
+  --font-size-lg: 18px;
+  --font-size-xl: 20px;
+  --font-size-2xl: 24px;
+  --font-size-3xl: 32px;
+  
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  /* ===== 动画系统 ===== */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.5s ease;
+  
+  /* ===== 阴影系统（极简，仅用于悬浮状态） ===== */
+  --shadow-none: none;
+  --shadow-sm: 0 1px 2px rgba(74, 59, 44, 0.05);
+  --shadow-md: 0 4px 12px rgba(74, 59, 44, 0.08);
+  --shadow-lg: 0 8px 24px rgba(74, 59, 44, 0.12);
+}
+
+/* ===== 全局基础样式 ===== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-family);
+  background-color: var(--bg-body);
+  color: var(--text-dark);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== 线条风格通用组件类 ===== */
+
+/* 线条卡片 */
+.line-card {
+  background: var(--card-bg);
+  border: var(--border-width-normal) solid var(--line-light);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--transition-normal), transform var(--transition-normal);
+}
+
+.line-card:hover {
+  border-color: var(--line-accent);
+  transform: translateY(-2px);
+}
+
+/* 线条按钮 */
+.line-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-sm) var(--space-lg);
+  background: transparent;
+  border: var(--border-width-thick) solid var(--line-accent);
+  color: var(--line-accent);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--transition-normal);
+  position: relative;
+  overflow: hidden;
+}
+
+.line-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 10px,
+    rgba(184, 124, 79, 0.05) 10px,
+    rgba(184, 124, 79, 0.05) 20px
+  );
+  transition: left var(--transition-slow);
+}
+
+.line-btn:hover::before {
+  left: 0;
+}
+
+.line-btn:hover {
+  background-color: rgba(184, 124, 79, 0.08);
+  border-width: var(--border-width-heavy);
+}
+
+/* 线条输入框 */
+.line-input {
+  width: 100%;
+  padding: var(--space-sm) 0;
+  background: transparent;
+  border: none;
+  border-bottom: var(--border-width-normal) solid var(--line-light);
+  color: var(--text-dark);
+  font-size: var(--font-size-base);
+  transition: border-color var(--transition-normal);
+  position: relative;
+}
+
+.line-input:focus {
+  outline: none;
+  border-bottom-color: var(--line-accent);
+  border-bottom-width: var(--border-width-heavy);
+}
+
+.line-input::placeholder {
+  color: var(--text-light);
+}
+
+/* 输入框聚焦动画 */
+.line-input-wrapper {
+  position: relative;
+}
+
+.line-input-wrapper::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 0;
+  height: var(--border-width-heavy);
+  background-color: var(--line-accent);
+  transition: width var(--transition-normal), left var(--transition-normal);
+}
+
+.line-input-wrapper:focus-within::after {
+  width: 100%;
+  left: 0;
+}
+
+/* 线条标签 */
+.line-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-xs) var(--space-md);
+  background: transparent;
+  border: var(--border-width-normal) solid var(--line-mid);
+  border-radius: var(--radius-xl);
+  color: var(--text-mid);
+  font-size: var(--font-size-sm);
+  transition: all var(--transition-normal);
+}
+
+.line-tag:hover,
+.line-tag.active {
+  border-color: var(--line-accent);
+  color: var(--line-accent);
+}
+
+/* 线条分割线 */
+.line-divider {
+  height: var(--border-width-normal);
+  background-color: var(--line-light);
+  border: none;
+}
+
+.line-divider.dashed {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--line-light),
+    var(--line-light) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+}
+
+/* 双线描边文字 */
+.text-stroke {
+  -webkit-text-stroke: 1px var(--line-accent);
+  color: transparent;
+  position: relative;
+}
+
+.text-stroke::before {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  -webkit-text-stroke: 1px var(--text-dark);
+  color: transparent;
+  z-index: -1;
+  transform: translate(1.5px, 1.5px);
+}
+
+/* 链接悬停下划线动画 */
+.line-link {
+  color: var(--line-accent);
+  text-decoration: none;
+  position: relative;
+  transition: color var(--transition-normal);
+}
+
+.line-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  width: 0;
+  height: var(--border-width-normal);
+  background-color: var(--line-accent);
+  transition: width var(--transition-normal), left var(--transition-normal);
+}
+
+.line-link:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+/* ===== 背景装饰元素 ===== */
+
+/* 网格背景 */
+.grid-background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    repeating-linear-gradient(0deg, transparent, transparent 39px, var(--line-light) 39px, var(--line-light) 40px),
+    repeating-linear-gradient(90deg, transparent, transparent 39px, var(--line-light) 39px, var(--line-light) 40px);
+  opacity: 0.3;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* 四角装饰线 */
+.corner-decoration {
+  position: fixed;
+  width: 80px;
+  height: 80px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.corner-decoration::before,
+.corner-decoration::after {
+  content: '';
+  position: absolute;
+  background-color: var(--line-mid);
+}
+
+.corner-decoration.top-left {
+  top: 20px;
+  left: 20px;
+}
+
+.corner-decoration.top-left::before {
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+}
+
+.corner-decoration.top-left::after {
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 100%;
+}
+
+.corner-decoration.top-right {
+  top: 20px;
+  right: 20px;
+}
+
+.corner-decoration.top-right::before {
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 1px;
+}
+
+.corner-decoration.top-right::after {
+  top: 0;
+  right: 0;
+  width: 1px;
+  height: 100%;
+}
+
+.corner-decoration.bottom-left {
+  bottom: 20px;
+  left: 20px;
+}
+
+.corner-decoration.bottom-left::before {
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+}
+
+.corner-decoration.bottom-left::after {
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  height: 100%;
+}
+
+.corner-decoration.bottom-right {
+  bottom: 20px;
+  right: 20px;
+}
+
+.corner-decoration.bottom-right::before {
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 1px;
+}
+
+.corner-decoration.bottom-right::after {
+  bottom: 0;
+  right: 0;
+  width: 1px;
+  height: 100%;
+}
+
+/* ===== 动画关键帧 ===== */
+
+@keyframes lineGrow {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes lineSlide {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideInUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* ===== 响应式适配 ===== */
+
+@media (max-width: 768px) {
+  :root {
+    --radius-lg: 16px;
+    --space-lg: 16px;
+    --space-xl: 24px;
+  }
+  
+  .line-card {
+    border-radius: var(--radius-md);
+  }
+  
+  .corner-decoration {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* ===== 工具类 ===== */
+
+/* 无边框 */
+.no-border {
+  border: none !important;
+}
+
+/* 无背景 */
+.no-bg {
+  background: transparent !important;
+}
+
+/* 无阴影 */
+.no-shadow {
+  box-shadow: none !important;
+}
+
+/* 文字描边 */
+.stroke-text {
+  -webkit-text-stroke: 0.5px var(--line-accent);
+  color: transparent;
+}
+
+/* 呼吸动画 */
+.breathe {
+  animation: breathe 3s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}

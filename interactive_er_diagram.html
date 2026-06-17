@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旅游服务平台 - 交互式ER图</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Microsoft YaHei", "SimHei", sans-serif;
+            background-color: #f5f7fa;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 100%;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 14px;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 8px 20px;
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #357abd;
+        }
+
+        .btn.secondary {
+            background-color: #6c757d;
+        }
+
+        .btn.secondary:hover {
+            background-color: #5a6268;
+        }
+
+        .btn.success {
+            background-color: #28a745;
+        }
+
+        .btn.success:hover {
+            background-color: #218838;
+        }
+
+        .canvas-container {
+            position: relative;
+            width: 1600px;
+            height: 900px;
+            background-color: #fafbfc;
+            border: 1px solid #e8e8e8;
+            border-radius: 6px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .entity {
+            position: absolute;
+            background-color: white;
+            border: 2px solid #4a90e2;
+            border-radius: 4px;
+            min-width: 200px;
+            z-index: 10;
+            cursor: move;
+            user-select: none;
+            transition: box-shadow 0.2s;
+        }
+
+        .entity:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .entity.dragging {
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+            z-index: 100;
+        }
+
+        .entity-header {
+            background-color: #4a90e2;
+            color: white;
+            padding: 8px 12px;
+            font-weight: bold;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .entity-body {
+            padding: 8px 12px;
+        }
+
+        .field {
+            padding: 4px 0;
+            font-size: 12px;
+            color: #333;
+        }
+
+        .field.pk {
+            text-decoration: underline;
+            font-weight: bold;
+            color: #d32f2f;
+        }
+
+        .field.fk {
+            font-style: italic;
+            color: #1976d2;
+        }
+
+        .legend {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #fafbfc;
+            border: 1px solid #e8e8e8;
+            border-radius: 6px;
+        }
+
+        .legend h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+
+        .legend-items {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            color: #333;
+        }
+
+        .legend-symbol {
+            width: 40px;
+            height: 25px;
+            border: 2px solid #4a90e2;
+            border-radius: 4px;
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+        }
+
+        .tip {
+            text-align: center;
+            color: #888;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>旅游服务平台数据库实体关系图 (ER图)</h1>
+        <p class="subtitle">Entity-Relationship Diagram - 可拖拽版</p>
+        
+        <div class="controls">
+            <button class="btn" onclick="resetPositions()">重置位置</button>
+            <button class="btn success" onclick="downloadPNG()">下载PNG</button>
+            <button class="btn secondary" onclick="showPositionInfo()">显示位置信息</button>
+        </div>
+        
+        <div class="canvas-container" id="canvasContainer">
+            <svg id="connections"></svg>
+        </div>
+
+        <div class="legend">
+            <h3>图例说明 (Legend)</h3>
+            <div class="legend-items">
+                <div class="legend-item">
+                    <div class="legend-symbol" style="background: linear-gradient(135deg, #4a90e2 50%, white 50%); border-width: 2px; border-style: solid; border-color: #4a90e2;"></div>
+                    <span>实体 (Entity)</span>
+                </div>
+                <div class="legend-item">
+                    <span style="color: #d32f2f; text-decoration: underline; font-weight: bold;">id</span>
+                    <span>主键 (Primary Key)</span>
+                </div>
+                <div class="legend-item">
+                    <span style="color: #1976d2; font-style: italic;">id</span>
+                    <span>外键 (Foreign Key)</span>
+                </div>
+                <div class="legend-item">
+                    <span style="font-weight: bold;">1</span>
+                    <span>基数: 一个</span>
+                </div>
+                <div class="legend-item">
+                    <span style="font-weight: bold;">N</span>
+                    <span>基数: 多个</span>
+                </div>
+            </div>
+        </div>
+        
+        <p class="tip">💡 提示：直接拖拽实体框可以调整位置，点击"下载PNG"按钮保存图片</p>
+    </div>
+
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+    <script>
+        // 实体数据
+        const entities = [
+            {
+                id: 'user',
+                name: '用户 (User)',
+                fields: ['id (PK)', 'username', 'password', 'email', 'phone', 'role', 'status', 'created_at'],
+                pk: [0],
+                fk: [],
+                x: 80,
+                y: 80,
+                defaultX: 80,
+                defaultY: 80
+            },
+            {
+                id: 'scenic',
+                name: '景点 (ScenicSpot)',
+                fields: ['id (PK)', 'name', 'price', 'city', 'address', 'latitude', 'longitude', 'rating', 'status'],
+                pk: [0],
+                fk: [],
+                x: 1320,
+                y: 80,
+                defaultX: 1320,
+                defaultY: 80
+            },
+            {
+                id: 'order',
+                name: '订单 (Orders)',
+                fields: ['id (PK)', 'user_id (FK)', 'product_id (FK)', 'order_no', 'total_price', 'status', 'created_at'],
+                pk: [0],
+                fk: [1, 2],
+                x: 700,
+                y: 230,
+                defaultX: 700,
+                defaultY: 230
+            },
+            {
+                id: 'badge',
+                name: '用户徽章 (UserBadge)',
+                fields: ['id (PK)', 'user_id (FK)', 'badge_type', 'badge_name', 'earned_time'],
+                pk: [0],
+                fk: [1],
+                x: 80,
+                y: 420,
+                defaultX: 80,
+                defaultY: 420
+            },
+            {
+                id: 'comment',
+                name: '评论 (Comment)',
+                fields: ['id (PK)', 'user_id (FK)', 'scenic_id (FK)', 'content', 'rating', 'status', 'created_at'],
+                pk: [0],
+                fk: [1, 2],
+                x: 120,
+                y: 580,
+                defaultX: 120,
+                defaultY: 580
+            },
+            {
+                id: 'footprint',
+                name: '用户足迹 (UserFootprint)',
+                fields: ['id (PK)', 'user_id (FK)', 'scenic_id (FK)', 'visit_time', 'create_time'],
+                pk: [0],
+                fk: [1, 2],
+                x: 1180,
+                y: 580,
+                defaultX: 1180,
+                defaultY: 580
+            }
+        ];
+
+        // 关系数据
+        const relationships = [
+            { from: 'user', to: 'order', cardFrom: '1', cardTo: 'N' },
+            { from: 'scenic', to: 'order', cardFrom: '1', cardTo: 'N' },
+            { from: 'user', to: 'comment', cardFrom: '1', cardTo: 'N' },
+            { from: 'scenic', to: 'comment', cardFrom: '1', cardTo: 'N' },
+            { from: 'user', to: 'footprint', cardFrom: '1', cardTo: 'N' },
+            { from: 'scenic', to: 'footprint', cardFrom: '1', cardTo: 'N' },
+            { from: 'user', to: 'badge', cardFrom: '1', cardTo: 'N' }
+        ];
+
+        const canvas = document.getElementById('canvasContainer');
+        let entityElements = {};
+        let dragging = null;
+        let dragOffset = { x: 0, y: 0 };
+
+        // 创建实体元素
+        function createEntity(entityData) {
+            const entity = document.createElement('div');
+            entity.className = 'entity';
+            entity.id = entityData.id;
+            entity.style.left = entityData.x + 'px';
+            entity.style.top = entityData.y + 'px';
+
+            let fieldsHtml = '';
+            entityData.fields.forEach((field, index) => {
+                let fieldClass = 'field';
+                if (entityData.pk.includes(index)) {
+                    fieldClass += ' pk';
+                }
+                if (entityData.fk.includes(index)) {
+                    fieldClass += ' fk';
+                }
+                fieldsHtml += `<div class="${fieldClass}">${field}</div>`;
+            });
+
+            entity.innerHTML = `
+                <div class="entity-header">${entityData.name}</div>
+                <div class="entity-body">${fieldsHtml}</div>
+            `;
+
+            // 添加拖拽事件
+            entity.addEventListener('mousedown', startDrag);
+
+            canvas.appendChild(entity);
+            entityElements[entityData.id] = entity;
+        }
+
+        // 开始拖拽
+        function startDrag(e) {
+            const entity = e.target.closest('.entity');
+            if (!entity) return;
+
+            dragging = entity;
+            entity.classList.add('dragging');
+
+            const rect = entity.getBoundingClientRect();
+            const canvasRect = canvas.getBoundingClientRect();
+            dragOffset.x = e.clientX - rect.left;
+            dragOffset.y = e.clientY - rect.top;
+
+            document.addEventListener('mousemove', drag);
+            document.addEventListener('mouseup', stopDrag);
+            e.preventDefault();
+        }
+
+        // 拖拽中
+        function drag(e) {
+            if (!dragging) return;
+
+            const canvasRect = canvas.getBoundingClientRect();
+            let x = e.clientX - canvasRect.left - dragOffset.x;
+            let y = e.clientY - canvasRect.top - dragOffset.y;
+
+            // 限制在画布内
+            x = Math.max(0, Math.min(x, 1600 - dragging.offsetWidth));
+            y = Math.max(0, Math.min(y, 900 - dragging.offsetHeight));
+
+            dragging.style.left = x + 'px';
+            dragging.style.top = y + 'px';
+
+            // 更新实体数据中的位置
+            const entityData = entities.find(e => e.id === dragging.id);
+            if (entityData) {
+                entityData.x = x;
+                entityData.y = y;
+            }
+
+            drawConnections();
+        }
+
+        // 结束拖拽
+        function stopDrag() {
+            if (dragging) {
+                dragging.classList.remove('dragging');
+                dragging = null;
+            }
+            document.removeEventListener('mousemove', drag);
+            document.removeEventListener('mouseup', stopDrag);
+        }
+
+        // 绘制连线
+        function drawConnections() {
+            const svg = document.getElementById('connections');
+            let svgContent = '';
+
+            relationships.forEach(rel => {
+                const fromEl = entityElements[rel.from];
+                const toEl = entityElements[rel.to];
+                if (!fromEl || !toEl) return;
+
+                const fromRect = fromEl.getBoundingClientRect();
+                const toRect = toEl.getBoundingClientRect();
+                const canvasRect = canvas.getBoundingClientRect();
+
+                // 计算中心点
+                const fromX = fromRect.left - canvasRect.left + fromRect.width / 2;
+                const fromY = fromRect.top - canvasRect.top + fromRect.height / 2;
+                const toX = toRect.left - canvasRect.left + toRect.width / 2;
+                const toY = toRect.top - canvasRect.top + toRect.height / 2;
+
+                // 正交连线
+                let pathD = '';
+                
+                // 找出最佳连接点
+                let startX, startY, endX, endY;
+                
+                if (Math.abs(fromX - toX) > Math.abs(fromY - toY)) {
+                    // 水平方向连接
+                    if (fromX < toX) {
+                        startX = fromRect.right - canvasRect.left;
+                        endX = toRect.left - canvasRect.left;
+                    } else {
+                        startX = fromRect.left - canvasRect.left;
+                        endX = toRect.right - canvasRect.left;
+                    }
+                    startY = fromY;
+                    endY = toY;
+                    const midX = (startX + endX) / 2;
+                    pathD = `M ${startX} ${startY} L ${midX} ${startY} L ${midX} ${endY} L ${endX} ${endY}`;
+                } else {
+                    // 垂直方向连接
+                    if (fromY < toY) {
+                        startY = fromRect.bottom - canvasRect.top;
+                        endY = toRect.top - canvasRect.top;
+                    } else {
+                        startY = fromRect.top - canvasRect.top;
+                        endY = toRect.bottom - canvasRect.top;
+                    }
+                    startX = fromX;
+                    endX = toX;
+                    const midY = (startY + endY) / 2;
+                    pathD = `M ${startX} ${startY} L ${startX} ${midY} L ${endX} ${midY} L ${endX} ${endY}`;
+                }
+
+                svgContent += `
+                    <path d="${pathD}" fill="none" stroke="#4a90e2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="${startX}" cy="${startY}" r="4" fill="#4a90e2"/>
+                    <circle cx="${endX}" cy="${endY}" r="4" fill="#4a90e2"/>
+                `;
+
+                // 绘制基数标注
+                const cardFromX = startX + (startX < endX ? 30 : -30);
+                const cardFromY = startY - 15;
+                const cardToX = endX + (endX > startX ? -30 : 30);
+                const cardToY = endY + 15;
+
+                svgContent += drawCardinalitySVG(cardFromX, cardFromY, rel.cardFrom);
+                svgContent += drawCardinalitySVG(cardToX, cardToY, rel.cardTo);
+            });
+
+            svg.innerHTML = svgContent;
+        }
+
+        function drawCardinalitySVG(x, y, text) {
+            return `
+                <rect x="${x - 14}" y="${y - 10}" width="28" height="20" rx="3" 
+                      fill="white" stroke="#4a90e2" stroke-width="1"/>
+                <text x="${x}" y="${y + 4}" text-anchor="middle" 
+                      font-size="12" font-weight="bold" fill="#333" font-family="Microsoft YaHei">${text}</text>
+            `;
+        }
+
+        // 重置位置
+        function resetPositions() {
+            entities.forEach(entityData => {
+                entityData.x = entityData.defaultX;
+                entityData.y = entityData.defaultY;
+                const el = entityElements[entityData.id];
+                if (el) {
+                    el.style.left = entityData.x + 'px';
+                    el.style.top = entityData.y + 'px';
+                }
+            });
+            drawConnections();
+        }
+
+        // 显示位置信息
+        function showPositionInfo() {
+            let info = '当前实体位置：\n\n';
+            entities.forEach(e => {
+                info += `${e.name}: (${Math.round(e.x)}, ${Math.round(e.y)})\n`;
+            });
+            alert(info);
+        }
+
+        // 下载PNG
+        async function downloadPNG() {
+            try {
+                const container = document.querySelector('.canvas-container');
+                const canvasResult = await html2canvas(container, {
+                    backgroundColor: '#fafbfc',
+                    scale: 2,
+                    useCORS: true
+                });
+                
+                const link = document.createElement('a');
+                link.download = 'er_diagram.png';
+                link.href = canvasResult.toDataURL('image/png');
+                link.click();
+            } catch (error) {
+                console.error('下载失败:', error);
+                alert('下载失败，请重试！');
+            }
+        }
+
+        // 初始化
+        function init() {
+            entities.forEach(createEntity);
+            drawConnections();
+        }
+
+        init();
+    </script>
+</body>
+</html>

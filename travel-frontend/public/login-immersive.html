@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旅游行家 - 极致沉浸式登录</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            background: #0f0a05;
+        }
+
+        .login-page {
+            position: relative;
+            width: 100vw;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* 极光背景层 */
+        .aurora-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at 20% 20%, rgba(245, 158, 11, 0.5) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 30%, rgba(236, 72, 153, 0.4) 0%, transparent 50%),
+                radial-gradient(ellipse at 40% 70%, rgba(251, 191, 36, 0.4) 0%, transparent 50%),
+                radial-gradient(ellipse at 60% 80%, rgba(168, 85, 247, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 10% 60%, rgba(34, 197, 94, 0.3) 0%, transparent 40%),
+                #0f0a05;
+            filter: blur(30px);
+            animation: auroraFlow 25s ease-in-out infinite;
+            z-index: 1;
+        }
+
+        @keyframes auroraFlow {
+            0%, 100% {
+                background-position: 0% 0%, 100% 0%, 0% 100%, 100% 100%, 0% 50%;
+                filter: blur(30px) hue-rotate(0deg);
+            }
+            50% {
+                background-position: 100% 100%, 0% 100%, 100% 0%, 0% 0%, 100% 50%;
+                filter: blur(35px) hue-rotate(15deg);
+            }
+        }
+
+        /* 粒子Canvas */
+        #particleCanvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+        }
+
+        /* 云层 */
+        .clouds {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 3;
+            pointer-events: none;
+        }
+
+        .cloud {
+            position: absolute;
+            background: radial-gradient(ellipse, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(20px);
+        }
+
+        .cloud1 {
+            top: 15%;
+            left: -200px;
+            width: 400px;
+            height: 150px;
+            animation: floatCloud 50s linear infinite;
+        }
+
+        .cloud2 {
+            top: 45%;
+            left: -300px;
+            width: 500px;
+            height: 180px;
+            animation: floatCloud 65s linear infinite;
+            animation-delay: -20s;
+        }
+
+        .cloud3 {
+            top: 70%;
+            left: -250px;
+            width: 350px;
+            height: 120px;
+            animation: floatCloud 55s linear infinite;
+            animation-delay: -35s;
+        }
+
+        @keyframes floatCloud {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(calc(100vw + 500px));
+            }
+        }
+
+        /* 热气球 */
+        .hot-air-balloons {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 4;
+            pointer-events: none;
+        }
+
+        .balloon {
+            position: absolute;
+            font-size: 80px;
+            opacity: 0.8;
+            filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.3));
+            animation: floatBalloon 45s linear infinite;
+        }
+
+        .balloon1 {
+            top: 15%;
+            right: -100px;
+            animation-duration: 50s;
+        }
+
+        .balloon2 {
+            top: 35%;
+            right: -80px;
+            font-size: 60px;
+            animation-duration: 60s;
+            animation-delay: -15s;
+        }
+
+        .balloon3 {
+            top: 60%;
+            right: -120px;
+            font-size: 90px;
+            animation-duration: 55s;
+            animation-delay: -30s;
+        }
+
+        @keyframes floatBalloon {
+            0% {
+                transform: translateX(0) translateY(0) rotate(0deg);
+            }
+            25% {
+                transform: translateX(-25vw) translateY(-30px) rotate(2deg);
+            }
+            50% {
+                transform: translateX(-50vw) translateY(15px) rotate(-1deg);
+            }
+            75% {
+                transform: translateX(-75vw) translateY(-20px) rotate(1deg);
+            }
+            100% {
+                transform: translateX(-100vw - 150px) translateY(0) rotate(0deg);
+            }
+        }
+
+        /* 鼠标跟随光晕 */
+        .mouse-glow {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(245, 158, 11, 0.25) 0%, transparent 70%);
+            pointer-events: none;
+            mix-blend-mode: screen;
+            z-index: 5;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.3s ease;
+        }
+
+        /* 中央卡片 */
+        .card {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 520px;
+            background: rgba(20, 15, 10, 0.65);
+            backdrop-filter: blur(20px);
+            border-radius: 56px;
+            border: 2px solid rgba(255, 200, 150, 0.6);
+            box-shadow: 
+                0 0 30px rgba(245, 158, 11, 0.4),
+                0 20px 40px rgba(0, 0, 0, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            z-index: 10;
+            transform: translate(-50%, -50%) perspective(1000px) rotateX(0deg) rotateY(0deg);
+            transform-style: preserve-3d;
+            transition: transform 0.1s ease-out, box-shadow 0.3s ease;
+            opacity: 0;
+            animation: cardEntrance 1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s forwards;
+        }
+
+        @keyframes cardEntrance {
+            to {
+                opacity: 1;
+                transform: translate(-50%, -50%) perspective(1000px) rotateX(0deg) rotateY(0deg);
+            }
+        }
+
+        .card:hover {
+            box-shadow: 
+                0 0 50px rgba(245, 158, 11, 0.6),
+                0 30px 60px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        /* 卡片头部 */
+        .card-header {
+            text-align: center;
+            margin-bottom: 35px;
+            transform: translateZ(30px);
+        }
+
+        .logo {
+            font-size: 42px;
+            font-weight: 800;
+            background: linear-gradient(135deg, #f59e0b, #ec4899, #fbbf24);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradientFlow 3s ease infinite, neonPulse 2s ease-in-out infinite alternate;
+            margin-bottom: 12px;
+            text-shadow: 0 0 30px rgba(245, 158, 11, 0.5);
+        }
+
+        @keyframes gradientFlow {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        @keyframes neonPulse {
+            0% {
+                filter: drop-shadow(0 0 5px rgba(245, 158, 11, 0.8));
+            }
+            100% {
+                filter: drop-shadow(0 0 20px rgba(245, 158, 11, 1)) drop-shadow(0 0 40px rgba(236, 72, 153, 0.8));
+            }
+        }
+
+        .slogan {
+            color: rgba(255, 200, 150, 0.9);
+            font-size: 16px;
+            font-weight: 500;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            animation: breathe 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes breathe {
+            0% {
+                opacity: 0.7;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+        /* Tab切换 */
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            transform: translateZ(20px);
+        }
+
+        .tab {
+            padding: 14px 40px;
+            border: none;
+            border-radius: 30px;
+            background: rgba(255, 200, 150, 0.15);
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tab::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .tab:hover::before {
+            left: 100%;
+        }
+
+        .tab:hover {
+            background: rgba(255, 200, 150, 0.25);
+            transform: translateY(-2px);
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #f59e0b, #f97316);
+            color: white;
+            box-shadow: 
+                0 10px 30px rgba(245, 158, 11, 0.5),
+                0 0 20px rgba(245, 158, 11, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .tab.active:hover {
+            box-shadow: 
+                0 15px 40px rgba(245, 158, 11, 0.6),
+                0 0 30px rgba(245, 158, 11, 0.4);
+        }
+
+        /* 表单容器 */
+        .form-container {
+            position: relative;
+            min-height: 320px;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .form-container.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .form {
+            position: absolute;
+            width: 100%;
+            backface-visibility: hidden;
+            transform: translateZ(20px);
+        }
+
+        .form-register {
+            transform: rotateY(180deg) translateZ(20px);
+        }
+
+        /* 表单组 */
+        .form-group {
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            color: rgba(255, 200, 150, 0.9);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            transform: translateZ(10px);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .input-wrapper .icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 18px;
+            color: rgba(255, 200, 150, 0.6);
+            transition: all 0.3s ease;
+            z-index: 1;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 14px 16px 14px 48px;
+            border: 2px solid rgba(255, 200, 150, 0.3);
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #f59e0b;
+            background: rgba(255, 200, 150, 0.15);
+            box-shadow: 
+                0 0 0 4px rgba(245, 158, 11, 0.2),
+                0 0 20px rgba(245, 158, 11, 0.3);
+            transform: scale(1.02);
+        }
+
+        .form-group input:focus + .icon {
+            color: #f59e0b;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 200, 150, 0.6);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 18px;
+            z-index: 1;
+        }
+
+        .password-toggle:hover {
+            color: #f59e0b;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        /* 记住我和忘记密码 */
+        .form-options {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            transform: translateZ(10px);
+        }
+
+        .remember-me {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .remember-me input {
+            display: none;
+        }
+
+        .checkmark {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 200, 150, 0.4);
+            border-radius: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .remember-me input:checked + .checkmark {
+            background: linear-gradient(135deg, #f59e0b, #f97316);
+            border-color: transparent;
+            box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+        }
+
+        .remember-me label {
+            margin: 0;
+            cursor: pointer;
+            color: rgba(255, 200, 150, 0.8);
+        }
+
+        .forgot-password {
+            color: #f59e0b;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .forgot-password::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: linear-gradient(90deg, #f59e0b, #ec4899);
+            transition: width 0.3s ease;
+        }
+
+        .forgot-password:hover {
+            color: #fbbf24;
+        }
+
+        .forgot-password:hover::after {
+            width: 100%;
+        }
+
+        /* 按钮 */
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #f59e0b, #f97316);
+            color: white;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            transform: translateZ(15px);
+            box-shadow: 0 10px 30px rgba(245, 158, 11, 0.4);
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s ease;
+        }
+
+        .btn:hover {
+            transform: translateZ(15px) scale(1.02) translateY(-2px);
+            box-shadow: 
+                0 15px 40px rgba(245, 158, 11, 0.5),
+                0 0 30px rgba(245, 158, 11, 0.3);
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:active {
+            transform: translateZ(15px) scale(0.98);
+        }
+
+        /* 波纹效果 */
+        .ripple {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(0);
+            animation: ripple 0.6s ease-out;
+            pointer-events: none;
+        }
+
+        @keyframes ripple {
+            to {
+                transform: scale(4);
+                opacity: 0;
+            }
+        }
+
+        /* 第三方登录 */
+        .third-party-login {
+            margin-top: 30px;
+            text-align: center;
+            transform: translateZ(10px);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .divider::before,
+        .divider::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 200, 150, 0.4), transparent);
+        }
+
+        .divider span {
+            padding: 0 20px;
+            color: rgba(255, 200, 150, 0.8);
+            font-size: 14px;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-icon {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: rgba(255, 200, 150, 0.15);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: rgba(255, 255, 255, 0.9);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid rgba(255, 200, 150, 0.2);
+        }
+
+        .social-icon:hover {
+            background: rgba(255, 200, 150, 0.3);
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 
+                0 10px 25px rgba(245, 158, 11, 0.4),
+                0 0 20px rgba(245, 158, 11, 0.2);
+            border-color: rgba(245, 158, 11, 0.5);
+        }
+
+        /* 旅行偏好 */
+        .preferences {
+            margin: 20px 0;
+            transform: translateZ(10px);
+        }
+
+        .preferences label {
+            display: block;
+            color: rgba(255, 200, 150, 0.9);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .preference-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .preference-tag {
+            padding: 8px 18px;
+            border: 2px solid rgba(255, 200, 150, 0.3);
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            color: rgba(255, 200, 150, 0.9);
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .preference-tag:hover {
+            border-color: #f59e0b;
+            background: rgba(245, 158, 11, 0.15);
+            transform: translateY(-2px);
+        }
+
+        .preference-tag.active {
+            border-color: #f59e0b;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.3), rgba(236, 72, 153, 0.2));
+            color: white;
+            box-shadow: 0 5px 15px rgba(245, 158, 11, 0.3);
+        }
+
+        /* 响应式 */
+        @media (max-width: 600px) {
+            .card {
+                width: 90%;
+                padding: 30px 25px;
+                border-radius: 40px;
+            }
+
+            .logo {
+                font-size: 32px;
+            }
+
+            .tab {
+                padding: 12px 28px;
+                font-size: 14px;
+            }
+
+            .balloon {
+                font-size: 50px;
+            }
+        }
+
+        /* 震动动画 */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-3px); }
+            75% { transform: translateX(3px); }
+        }
+
+        .shake {
+            animation: shake 0.3s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-page">
+        <!-- 极光背景 -->
+        <div class="aurora-bg"></div>
+        
+        <!-- 粒子Canvas -->
+        <canvas id="particleCanvas"></canvas>
+        
+        <!-- 云层 -->
+        <div class="clouds">
+            <div class="cloud cloud1"></div>
+            <div class="cloud cloud2"></div>
+            <div class="cloud cloud3"></div>
+        </div>
+        
+        <!-- 热气球 -->
+        <div class="hot-air-balloons">
+            <div class="balloon balloon1">🎈</div>
+            <div class="balloon balloon2">🎈</div>
+            <div class="balloon balloon3">🎈</div>
+        </div>
+        
+        <!-- 鼠标跟随光晕 -->
+        <div class="mouse-glow"></div>
+        
+        <!-- 中央卡片 -->
+        <div class="card" id="loginCard">
+            <div class="card-header">
+                <div class="logo">旅游行家</div>
+                <div class="slogan">探索世界的每一个角落</div>
+                <div class="tabs">
+                    <button class="tab active" data-form="login">登录</button>
+                    <button class="tab" data-form="register">注册</button>
+                </div>
+            </div>
+            
+            <div class="form-container" id="formContainer">
+                <!-- 登录表单 -->
+                <form class="form form-login" id="loginForm">
+                    <div class="form-group">
+                        <label>账号</label>
+                        <div class="input-wrapper">
+                            <span class="icon">👤</span>
+                            <input type="text" id="loginUsername" placeholder="用户名/邮箱/手机号">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>密码</label>
+                        <div class="input-wrapper">
+                            <span class="icon">🔒</span>
+                            <input type="password" id="loginPassword" placeholder="请输入密码">
+                            <span class="password-toggle" onclick="togglePassword('loginPassword')">👁️</span>
+                        </div>
+                    </div>
+                    <div class="form-options">
+                        <label class="remember-me">
+                            <input type="checkbox" id="rememberMe">
+                            <span class="checkmark">✓</span>
+                            <span>记住我</span>
+                        </label>
+                        <a href="#" class="forgot-password">忘记密码？</a>
+                    </div>
+                    <button type="button" class="btn" onclick="login()">登 录</button>
+                    
+                    <div class="third-party-login">
+                        <div class="divider"><span>其他登录方式</span></div>
+                        <div class="social-icons">
+                            <div class="social-icon" onclick="socialLogin('google')">G</div>
+                            <div class="social-icon" onclick="socialLogin('github')">🐙</div>
+                            <div class="social-icon" onclick="socialLogin('wechat')">💬</div>
+                        </div>
+                    </div>
+                </form>
+                
+                <!-- 注册表单 -->
+                <form class="form form-register" id="registerForm">
+                    <div class="form-group">
+                        <label>用户名</label>
+                        <div class="input-wrapper">
+                            <span class="icon">👤</span>
+                            <input type="text" id="registerUsername" placeholder="请设置用户名">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>邮箱</label>
+                        <div class="input-wrapper">
+                            <span class="icon">📧</span>
+                            <input type="email" id="registerEmail" placeholder="请输入邮箱">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>密码</label>
+                        <div class="input-wrapper">
+                            <span class="icon">🔒</span>
+                            <input type="password" id="registerPassword" placeholder="请设置密码">
+                            <span class="password-toggle" onclick="togglePassword('registerPassword')">👁️</span>
+                        </div>
+                    </div>
+                    <div class="preferences">
+                        <label>旅行偏好</label>
+                        <div class="preference-tags">
+                            <span class="preference-tag" onclick="toggleTag(this)">🏔️ 自然</span>
+                            <span class="preference-tag" onclick="toggleTag(this)">🏛️ 文化</span>
+                            <span class="preference-tag" onclick="toggleTag(this)">🎢 冒险</span>
+                            <span class="preference-tag" onclick="toggleTag(this)">🍜 美食</span>
+                            <span class="preference-tag" onclick="toggleTag(this)">🛍️ 购物</span>
+                        </div>
+                    </div>
+                    <button type="button" class="btn" onclick="register()">注 册</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 粒子系统
+        const canvas = document.getElementById('particleCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        let width, height;
+        let particles = [];
+        let explosionParticles = [];
+        const particleCount = 800;
+        let mouse = { x: null, y: null };
+        let mouseTrail = [];
+        const trailLength = 30;
+
+        // 设置画布大小
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+        resize();
+        window.addEventListener('resize', resize);
+
+        // 粒子类
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height;
+                this.vx = (Math.random() - 0.5) * 1.5;
+                this.vy = (Math.random() - 0.5) * 1.5;
+                this.radius = Math.random() * 3 + 1;
+                this.color = this.getColor();
+                this.alpha = Math.random() * 0.6 + 0.3;
+                this.life = 1;
+            }
+
+            getColor() {
+                const colors = [
+                    'rgba(245, 158, 11, ',
+                    'rgba(236, 72, 153, ',
+                    'rgba(251, 191, 36, ',
+                    'rgba(255, 255, 255, '
+                ];
+                return colors[Math.floor(Math.random() * colors.length)];
+            }
+
+            update() {
+                // 鼠标斥力
+                if (mouse.x !== null && mouse.y !== null) {
+                    const dx = this.x - mouse.x;
+                    const dy = this.y - mouse.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    const forceRadius = 150;
+
+                    if (dist < forceRadius) {
+                        const force = (forceRadius - dist) / forceRadius;
+                        const angle = Math.atan2(dy, dx);
+                        this.vx += Math.cos(angle) * force * 0.8;
+                        this.vy += Math.sin(angle) * force * 0.8;
+                    }
+                }
+
+                // 粒子间相互作用（简化版Boid）
+                for (let other of particles) {
+                    if (other === this) continue;
+                    const dx = other.x - this.x;
+                    const dy = other.y - this.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+
+                    if (dist < 50 && dist > 0) {
+                        // 轻微吸引
+                        this.vx += dx * 0.0001;
+                        this.vy += dy * 0.0001;
+                    }
+                    if (dist < 20) {
+                        // 排斥
+                        this.vx -= dx * 0.001;
+                        this.vy -= dy * 0.001;
+                    }
+                }
+
+                // 更新位置
+                this.x += this.vx;
+                this.y += this.vy;
+
+                // 速度衰减
+                this.vx *= 0.99;
+                this.vy *= 0.99;
+
+                // 边界处理
+                if (this.x < 0 || this.x > width) this.vx *= -1;
+                if (this.y < 0 || this.y > height) this.vy *= -1;
+
+                // 限制速度
+                const maxSpeed = 2;
+                const speed = Math.sqrt(this.vx * this.vx + this.vy * this.vy);
+                if (speed > maxSpeed) {
+                    this.vx = (this.vx / speed) * maxSpeed;
+                    this.vy = (this.vy / speed) * maxSpeed;
+                }
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color + this.alpha + ')';
+                ctx.fill();
+            }
+        }
+
+        // 爆炸粒子类
+        class ExplosionParticle {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                const angle = Math.random() * Math.PI * 2;
+                const speed = Math.random() * 8 + 3;
+                this.vx = Math.cos(angle) * speed;
+                this.vy = Math.sin(angle) * speed;
+                this.radius = Math.random() * 4 + 2;
+                this.life = 1;
+                this.decay = Math.random() * 0.02 + 0.015;
+                this.color = `hsl(${Math.random() * 60 + 15}, 100%, ${Math.random() * 30 + 50}%)`;
+            }
+
+            update() {
+                this.x += this.vx;
+                this.y += this.vy;
+                this.vx *= 0.95;
+                this.vy *= 0.95;
+                this.life -= this.decay;
+                this.radius *= 0.98;
+            }
+
+            draw() {
+                ctx.save();
+                ctx.globalAlpha = this.life;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = this.color;
+                ctx.shadowBlur = 10;
+                ctx.shadowColor = this.color;
+                ctx.fill();
+                ctx.restore();
+            }
+        }
+
+        // 初始化粒子
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+
+        // 鼠标跟踪
+        document.addEventListener('mousemove', (e) => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+
+            // 更新鼠标光晕
+            const glow = document.querySelector('.mouse-glow');
+            glow.style.left = e.clientX + 'px';
+            glow.style.top = e.clientY + 'px';
+
+            // 添加拖尾点
+            mouseTrail.push({ x: e.clientX, y: e.clientY, alpha: 1 });
+            if (mouseTrail.length > trailLength) {
+                mouseTrail.shift();
+            }
+        });
+
+        // 卡片3D倾斜
+        const card = document.getElementById('loginCard');
+        card.addEventListener('mousemove', (e) => {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+            
+            const rotateX = (y - centerY) / centerY * -8;
+            const rotateY = (x - centerX) / centerX * 8;
+            
+            card.style.transform = `translate(-50%, -50%) perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+        });
+
+        card.addEventListener('mouseleave', () => {
+            card.style.transform = 'translate(-50%, -50%) perspective(1000px) rotateX(0deg) rotateY(0deg)';
+        });
+
+        // 创建爆炸效果
+        function createExplosion(x, y, count = 50) {
+            for (let i = 0; i < count; i++) {
+                explosionParticles.push(new ExplosionParticle(x, y));
+            }
+        }
+
+        // Tab切换
+        const tabs = document.querySelectorAll('.tab');
+        const formContainer = document.getElementById('formContainer');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const form = tab.dataset.form;
+                
+                // 切换激活状态
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                // 3D翻转
+                if (form === 'register') {
+                    formContainer.classList.add('flipped');
+                } else {
+                    formContainer.classList.remove('flipped');
+                }
+                
+                // 卡片中心爆炸
+                const rect = card.getBoundingClientRect();
+                createExplosion(rect.left + rect.width / 2, rect.top + rect.height / 2, 80);
+            });
+        });
+
+        // 输入框聚焦爆炸
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', (e) => {
+                const rect = e.target.getBoundingClientRect();
+                createExplosion(rect.left + rect.width / 2, rect.top + rect.height / 2, 15);
+            });
+        });
+
+        // 密码显示/隐藏
+        function togglePassword(id) {
+            const input = document.getElementById(id);
+            const toggle = input.nextElementSibling;
+            if (input.type === 'password') {
+                input.type = 'text';
+                toggle.textContent = '🙈';
+            } else {
+                input.type = 'password';
+                toggle.textContent = '👁️';
+            }
+        }
+
+        // 旅行偏好标签
+        function toggleTag(tag) {
+            tag.classList.toggle('active');
+            const rect = tag.getBoundingClientRect();
+            createExplosion(rect.left + rect.width / 2, rect.top + rect.height / 2, 10);
+        }
+
+        // 按钮波纹效果
+        document.querySelectorAll('.btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const rect = this.getBoundingClientRect();
+                const ripple = document.createElement('span');
+                ripple.className = 'ripple';
+                const size = Math.max(rect.width, rect.height);
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = e.clientX - rect.left - size / 2 + 'px';
+                ripple.style.top = e.clientY - rect.top - size / 2 + 'px';
+                this.appendChild(ripple);
+                
+                setTimeout(() => ripple.remove(), 600);
+                
+                // 按钮点击爆炸
+                createExplosion(e.clientX, e.clientY, 30);
+                
+                // 卡片震动
+                card.classList.add('shake');
+                setTimeout(() => card.classList.remove('shake'), 300);
+            });
+        });
+
+        // 登录功能
+        function login() {
+            const username = document.getElementById('loginUsername').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            if (!username || !password) {
+                // 错误震动
+                card.style.animation = 'shake 0.5s ease-in-out';
+                setTimeout(() => card.style.animation = '', 500);
+                return;
+            }
+            
+            // 成功爆炸
+            const rect = card.getBoundingClientRect();
+            createExplosion(rect.left + rect.width / 2, rect.top + rect.height / 2, 100);
+            
+            setTimeout(() => {
+                alert('🎉 登录成功！欢迎回到旅游行家！');
+            }, 300);
+        }
+
+        // 注册功能
+        function register() {
+            const username = document.getElementById('registerUsername').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            
+            if (!username || !email || !password) {
+                card.style.animation = 'shake 0.5s ease-in-out';
+                setTimeout(() => card.style.animation = '', 500);
+                return;
+            }
+            
+            const rect = card.getBoundingClientRect();
+            createExplosion(rect.left + rect.width / 2, rect.top + rect.height / 2, 100);
+            
+            setTimeout(() => {
+                alert('🎉 注册成功！请登录！');
+                tabs[0].click();
+            }, 300);
+        }
+
+        // 第三方登录
+        function socialLogin(platform) {
+            const rect = card.getBoundingClientRect();
+            createExplosion(rect.left + rect.width / 2, rect.top + rect.height / 2, 60);
+            
+            setTimeout(() => {
+                alert(`正在使用 ${platform} 登录...`);
+            }, 200);
+        }
+
+        // 动画循环
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            
+            // 绘制拖尾
+            if (mouseTrail.length > 1) {
+                ctx.save();
+                for (let i = 0; i < mouseTrail.length - 1; i++) {
+                    const point = mouseTrail[i];
+                    const nextPoint = mouseTrail[i + 1];
+                    const alpha = (i / mouseTrail.length) * 0.5;
+                    
+                    ctx.beginPath();
+                    ctx.moveTo(point.x, point.y);
+                    ctx.lineTo(nextPoint.x, nextPoint.y);
+                    ctx.strokeStyle = `rgba(245, 158, 11, ${alpha})`;
+                    ctx.lineWidth = 3;
+                    ctx.lineCap = 'round';
+                    ctx.stroke();
+                    
+                    ctx.beginPath();
+                    ctx.arc(point.x, point.y, 3, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(251, 191, 36, ${alpha})`;
+                    ctx.fill();
+                }
+                ctx.restore();
+                
+                // 衰减拖尾
+                mouseTrail.forEach((point, index) => {
+                    point.alpha -= 0.02;
+                });
+                mouseTrail = mouseTrail.filter(point => point.alpha > 0);
+            }
+            
+            // 更新和绘制粒子
+            particles.forEach(particle => {
+                particle.update();
+                particle.draw();
+            });
+            
+            // 更新和绘制爆炸粒子
+            explosionParticles = explosionParticles.filter(particle => {
+                particle.update();
+                particle.draw();
+                return particle.life > 0;
+            });
+            
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+    </script>
+</body>
+</html>

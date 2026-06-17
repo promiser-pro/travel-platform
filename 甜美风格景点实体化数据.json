@@ -1,0 +1,1048 @@
+{
+  "schemaVersion": "1.0",
+  "styleType": "甜美风格",
+  "styleDefinition": {
+    "coreElements": ["粉色系配色", "梦幻氛围", "浪漫元素", "童话感", "少女心"],
+    "colorPalette": {
+      "primary": "#FFB6C1",
+      "secondary": "#FFC0CB", 
+      "accent": "#FF69B4",
+      "soft": "#FFF0F5",
+      "dreamy": "#E6E6FA"
+    },
+    "visualCharacteristics": [
+      "柔和的粉色、薰衣草紫、奶油白色调",
+      "梦幻光影效果（日落、晨曦、星空）",
+      "花卉元素（樱花、薰衣草、玫瑰）",
+      "童话建筑风格（城堡、风车、小屋）",
+      "浪漫装饰（心形、蝴蝶结、蕾丝）"
+    ]
+  },
+  "dataStructure": {
+    "requiredFields": [
+      "id", "name", "aliases", "location", "coordinates", 
+      "styleDescription", "visualFeatures", "experienceHighlights",
+      "openingHours", "ticketInfo", "transportation"
+    ],
+    "optionalFields": [
+      "bestSeason", "bestTime", "suggestedDuration", "tips",
+      "nearbyAttractions", "relatedAttractions", "multimedia"
+    ]
+  },
+  "attractions": [
+    {
+      "id": "SWEET001",
+      "name": "上海迪士尼乐园",
+      "aliases": ["Disneyland Shanghai", "上海迪士尼", "迪士尼乐园"],
+      "location": {
+        "province": "上海市",
+        "city": "上海市",
+        "district": "浦东新区",
+        "address": "上海市浦东新区川沙镇黄赵路310号",
+        "coordinates": {
+          "latitude": 31.1434,
+          "longitude": 121.6570
+        }
+      },
+      "styleDescription": "亚洲最具童话色彩的梦幻乐园，以粉色城堡为核心地标，融合迪士尼经典IP与东方美学，打造全天候甜美梦幻体验。夜幕降临时，城堡灯光秀将粉色、紫色、金色交织，呈现极致浪漫。",
+      "visualFeatures": {
+        "colorScheme": "粉色城堡主调，搭配薰衣草紫、奶油白、梦幻金",
+        "architectureStyle": "童话城堡风格，融合欧式古典与现代梦幻元素",
+        "landscapeDesign": "主题园区各有特色：梦幻世界粉色系、探险岛神秘紫、宝藏湾海洋蓝",
+        "signatureElements": [
+          "奇幻童话城堡（亚洲最高迪士尼城堡）",
+          "米奇大街彩色建筑群",
+          "梦幻世界粉色城堡倒影池",
+          "夜晚城堡投影秀与烟花"
+        ]
+      },
+      "experienceHighlights": [
+        {
+          "name": "城堡公主合影",
+          "description": "与迪士尼公主近距离互动，感受童话世界的浪漫氛围",
+          "type": "互动体验"
+        },
+        {
+          "name": "奇幻童话城堡探险",
+          "description": "漫步城堡内部，欣赏迪士尼公主主题壁画与水晶吊灯",
+          "type": "探索体验"
+        },
+        {
+          "name": "梦幻世界漫游",
+          "description": "小飞侠天空之旅、小熊维尼历险记等甜美主题项目",
+          "type": "游乐体验"
+        },
+        {
+          "name": "夜晚烟花秀",
+          "description": "城堡灯光投影配合烟花，粉色紫色光效交织，极致浪漫",
+          "type": "视觉盛宴"
+        },
+        {
+          "name": "米奇大街拍照",
+          "description": "彩色建筑背景下的甜美街拍，适合情侣与闺蜜",
+          "type": "打卡拍照"
+        }
+      ],
+      "openingHours": {
+        "regular": "09:00-20:00",
+        "weekend": "08:30-21:00",
+        "holiday": "08:00-22:00",
+        "note": "具体时间以官网公告为准"
+      },
+      "ticketInfo": {
+        "adultPrice": 475,
+        "childPrice": 356,
+        "seniorPrice": 356,
+        "peakSeason": "成人599元，儿童449元",
+        "includes": "园区内所有游乐项目",
+        "bookingNote": "建议提前7天在官方APP预约"
+      },
+      "transportation": {
+        "metro": "地铁11号线迪士尼站，出站步行5分钟",
+        "bus": "浦东50路、浦东51路、浦东52路",
+        "car": "园区停车场收费100元/天",
+        "airport": "浦东机场打车约40分钟"
+      },
+      "bestSeason": "春季（3-5月）樱花季、秋季（9-11月）气候宜人",
+      "bestTime": "工作日人少，周末烟花更精彩",
+      "suggestedDuration": "1-2天",
+      "tips": [
+        "下载迪士尼APP查看排队时间和预约项目",
+        "带好防晒用品和充电宝",
+        "夜晚烟花秀提前30分钟占位",
+        "园区内餐饮较贵，可自带零食"
+      ],
+      "nearbyAttractions": ["SWEET002"],
+      "relatedAttractions": ["SWEET003", "SWEET004"],
+      "multimedia": {
+        "coverImage": "disney-castle.jpg",
+        "gallery": [
+          "disney-castle-night.jpg",
+          "disney-princess.jpg",
+          "disney-fireworks.jpg",
+          "disney-mickey-street.jpg"
+        ],
+        "video": "disney-promo.mp4"
+      },
+      "rating": 4.8,
+      "reviewCount": 15680,
+      "tags": ["童话城堡", "烟花秀", "公主合影", "主题乐园", "亲子游"]
+    },
+    {
+      "id": "SWEET002",
+      "name": "上海薰衣草庄园",
+      "aliases": ["Lavender Manor Shanghai", "上海薰衣草田", "薰衣草花园"],
+      "location": {
+        "province": "上海市",
+        "city": "上海市",
+        "district": "浦东新区",
+        "address": "上海市浦东新区宣桥镇季桥村555号",
+        "coordinates": {
+          "latitude": 31.0523,
+          "longitude": 121.7891
+        }
+      },
+      "styleDescription": "华东地区最大的薰衣草主题庄园，每年5-7月紫色花海盛开，搭配欧式风车、白色教堂、浪漫花廊，营造法式普罗旺斯般的甜美田园风情。",
+      "visualFeatures": {
+        "colorScheme": "薰衣草紫为主调，搭配纯白、嫩绿、奶油黄",
+        "architectureStyle": "普罗旺斯田园风格，欧式风车与白色教堂点缀",
+        "landscapeDesign": "大面积薰衣草花田，配以向日葵、马鞭草、玫瑰园",
+        "signatureElements": [
+          "百亩薰衣草花海",
+          "荷兰风车观景台",
+          "白色梦幻教堂",
+          "浪漫花廊隧道"
+        ]
+      },
+      "experienceHighlights": [
+        {
+          "name": "薰衣草花海漫步",
+          "description": "在紫色花海中漫步，感受法式田园浪漫",
+          "type": "自然体验"
+        },
+        {
+          "name": "风车观景台打卡",
+          "description": "登顶风车俯瞰整片紫色花海，绝佳拍照点",
+          "type": "打卡拍照"
+        },
+        {
+          "name": "白色教堂婚礼",
+          "description": "花海中的白色教堂，适合婚纱照和求婚",
+          "type": "浪漫体验"
+        },
+        {
+          "name": "薰衣草精油DIY",
+          "description": "亲手制作薰衣草精油、香包等伴手礼",
+          "type": "手工体验"
+        },
+        {
+          "name": "花海野餐",
+          "description": "在薰衣草花田中享受浪漫野餐时光",
+          "type": "休闲体验"
+        }
+      ],
+      "openingHours": {
+        "regular": "08:30-17:30",
+        "flowerSeason": "08:00-18:00",
+        "note": "花季（5-7月）延长开放时间"
+      },
+      "ticketInfo": {
+        "adultPrice": 60,
+        "childPrice": 30,
+        "studentPrice": 45,
+        "includes": "园区游览、花海拍照",
+        "bookingNote": "花季建议提前预约"
+      },
+      "transportation": {
+        "metro": "地铁16号线野生动物园站，换乘公交",
+        "bus": "浦东29路薰衣草庄园站",
+        "car": "免费停车场",
+        "note": "距离迪士尼约15分钟车程"
+      },
+      "bestSeason": "5月中旬-7月中旬（薰衣草盛花期）",
+      "bestTime": "清晨或傍晚光线柔和，拍照效果最佳",
+      "suggestedDuration": "3-4小时",
+      "tips": [
+        "穿浅色衣服拍照更出片",
+        "带防蚊虫喷雾",
+        "花季周末人多，建议工作日前往",
+        "可自带野餐垫和食物"
+      ],
+      "nearbyAttractions": ["SWEET001"],
+      "relatedAttractions": ["SWEET005"],
+      "multimedia": {
+        "coverImage": "lavender-field.jpg",
+        "gallery": [
+          "lavender-sea.jpg",
+          "lavender-windmill.jpg",
+          "lavender-church.jpg",
+          "lavender-tunnel.jpg"
+        ]
+      },
+      "rating": 4.5,
+      "reviewCount": 3250,
+      "tags": ["薰衣草", "花海", "风车", "婚纱照", "田园风光"]
+    },
+    {
+      "id": "SWEET003",
+      "name": "杭州西湖樱花谷",
+      "aliases": ["West Lake Cherry Blossom Valley", "西湖樱花", "太子湾樱花"],
+      "location": {
+        "province": "浙江省",
+        "city": "杭州市",
+        "district": "西湖区",
+        "address": "浙江省杭州市西湖区南山路太子湾公园",
+        "coordinates": {
+          "latitude": 30.2387,
+          "longitude": 120.1452
+        }
+      },
+      "styleDescription": "杭州最浪漫的樱花观赏地，每年3-4月数千株樱花盛开，粉白色花瓣如雪飘落，搭配西湖山水、欧式风车、郁金香花田，呈现日式与欧式融合的甜美春日画卷。",
+      "visualFeatures": {
+        "colorScheme": "樱花粉白为主调，搭配嫩绿、鹅黄、湖蓝",
+        "architectureStyle": "日式园林与欧式田园融合，风车、小桥、流水",
+        "landscapeDesign": "樱花林、郁金香花田、草坪、溪流、风车",
+        "signatureElements": [
+          "千株樱花大道",
+          "欧式风车草坪",
+          "郁金香花海",
+          "樱花溪流小桥"
+        ]
+      },
+      "experienceHighlights": [
+        {
+          "name": "樱花雨漫步",
+          "description": "樱花盛开时花瓣飘落如雪，浪漫至极",
+          "type": "自然体验"
+        },
+        {
+          "name": "风车草坪野餐",
+          "description": "在樱花树下、风车旁享受春日野餐",
+          "type": "休闲体验"
+        },
+        {
+          "name": "樱花溪流拍照",
+          "description": "樱花倒映溪流，小桥流水意境唯美",
+          "type": "打卡拍照"
+        },
+        {
+          "name": "郁金香花海",
+          "description": "樱花季同期郁金香盛开，粉色黄色交织",
+          "type": "赏花体验"
+        },
+        {
+          "name": "西湖游船",
+          "description": "从太子湾乘船游西湖，樱花倒映湖面",
+          "type": "游船体验"
+        }
+      ],
+      "openingHours": {
+        "regular": "全天开放",
+        "cherrySeason": "06:00-18:00",
+        "note": "樱花季需预约入园"
+      },
+      "ticketInfo": {
+        "adultPrice": 0,
+        "note": "免费开放，樱花季需提前预约",
+        "bookingNote": "通过'杭州西湖风景名胜区'公众号预约"
+      },
+      "transportation": {
+        "metro": "地铁1号线定安路站，步行15分钟",
+        "bus": "Y2路、Y6路、87路苏堤站",
+        "car": "周边停车场较少，建议公共交通",
+        "bike": "公共自行车可达"
+      },
+      "bestSeason": "3月中旬-4月中旬（樱花盛花期）",
+      "bestTime": "清晨6-8点人少光线好，傍晚夕阳最美",
+      "suggestedDuration": "2-3小时",
+      "tips": [
+        "樱花季周末人山人海，务必工作日前往",
+        "清晨6点前入园可避开人流",
+        "穿浅色或粉色系衣服更出片",
+        "带野餐垫享受樱花树下时光"
+      ],
+      "nearbyAttractions": ["SWEET006"],
+      "relatedAttractions": ["SWEET007"],
+      "multimedia": {
+        "coverImage": "cherry-blossom-lake.jpg",
+        "gallery": [
+          "cherry-blossom-rain.jpg",
+          "cherry-windmill.jpg",
+          "cherry-bridge.jpg",
+          "tulip-field.jpg"
+        ]
+      },
+      "rating": 4.9,
+      "reviewCount": 8920,
+      "tags": ["樱花", "免费", "西湖", "风车", "郁金香", "野餐"]
+    },
+    {
+      "id": "SWEET004",
+      "name": "厦门鼓浪屿",
+      "aliases": ["Gulangyu Island", "钢琴之岛", "海上花园"],
+      "location": {
+        "province": "福建省",
+        "city": "厦门市",
+        "district": "思明区",
+        "address": "福建省厦门市思明区鼓浪屿",
+        "coordinates": {
+          "latitude": 24.4478,
+          "longitude": 118.0723
+        }
+      },
+      "styleDescription": "被誉为'海上花园'的浪漫小岛，融合闽南、南洋、欧式建筑风格，小巷中遍布咖啡馆、花店、老别墅，粉色三角梅爬满墙头，海风轻拂，时光静好，是文艺青年的甜美天堂。",
+      "visualFeatures": {
+        "colorScheme": "暖色调为主，粉色三角梅、奶油白建筑、海蓝天空",
+        "architectureStyle": "闽南红砖、南洋骑楼、欧式别墅混搭，文艺复古",
+        "landscapeDesign": "蜿蜒小巷、花园庭院、海滨栈道、日光岩",
+        "signatureElements": [
+          "菽庄花园海景别墅",
+          "粉色三角梅花墙",
+          "文艺咖啡馆小巷",
+          "日光岩全景"
+        ]
+      },
+      "experienceHighlights": [
+        {
+          "name": "文艺小巷漫步",
+          "description": "穿梭于花墙小巷，发现隐藏的咖啡馆和文创店",
+          "type": "探索体验"
+        },
+        {
+          "name": "三角梅花墙打卡",
+          "description": "粉色三角梅爬满墙头，浪漫拍照圣地",
+          "type": "打卡拍照"
+        },
+        {
+          "name": "海滨咖啡馆下午茶",
+          "description": "海景咖啡馆享受悠闲下午茶时光",
+          "type": "休闲体验"
+        },
+        {
+          "name": "日光岩日落",
+          "description": "登顶日光岩俯瞰全岛，欣赏海上日落",
+          "type": "自然体验"
+        },
+        {
+          "name": "钢琴博物馆",
+          "description": "聆听百年古钢琴演奏，感受音乐之岛魅力",
+          "type": "文化体验"
+        }
+      ],
+      "openingHours": {
+        "regular": "全天开放",
+        "ferry": "05:30-00:30（轮渡时间）",
+        "note": "需乘轮渡上岛"
+      },
+      "ticketInfo": {
+        "ferryPrice": 35,
+        "attractions": "日光岩50元，菽庄花园30元，联票100元",
+        "note": "厦门市民轮渡8元",
+        "bookingNote": "通过'厦门轮渡+'公众号预约购票"
+      },
+      "transportation": {
+        "ferry": "厦门轮渡码头乘船，约20分钟",
+        "island": "岛上步行或租用电瓶车",
+        "note": "岛上禁止机动车"
+      },
+      "bestSeason": "3-5月、9-11月气候宜人",
+      "bestTime": "工作日人少，清晨和傍晚最美",
+      "suggestedDuration": "1-2天",
+      "tips": [
+        "提前预约轮渡票，旺季一票难求",
+        "穿舒适的步行鞋",
+        "岛上消费较高，可自带零食",
+        "住一晚民宿体验清晨和夜晚的宁静"
+      ],
+      "nearbyAttractions": ["SWEET008"],
+      "relatedAttractions": ["SWEET009"],
+      "multimedia": {
+        "coverImage": "gulangyu-beach.jpg",
+        "gallery": [
+          "gulangyu-bougainvillea.jpg",
+          "gulangyu-cafe.jpg",
+          "gulangyu-sunset.jpg",
+          "gulangyu-garden.jpg"
+        ]
+      },
+      "rating": 4.7,
+      "reviewCount": 12560,
+      "tags": ["文艺", "海岛", "咖啡馆", "三角梅", "老别墅"]
+    },
+    {
+      "id": "SWEET005",
+      "name": "成都紫颐香薰山谷",
+      "aliases": ["Chengdu Lavender Valley", "香薰山谷", "成都薰衣草庄园"],
+      "location": {
+        "province": "四川省",
+        "city": "成都市",
+        "district": "双流区",
+        "address": "四川省成都市双流区太平镇香薰大道",
+        "coordinates": {
+          "latitude": 30.2856,
+          "longitude": 104.1234
+        }
+      },
+      "styleDescription": "西南地区最大的薰衣草主题庄园，占地千余亩，紫色花海绵延起伏，搭配欧式城堡、风车、白色教堂，打造法式普罗旺斯般的浪漫田园，是成都周边最受欢迎的甜美打卡地。",
+      "visualFeatures": {
+        "colorScheme": "薰衣草紫为主调，搭配纯白、嫩绿、金色",
+        "architectureStyle": "法式田园风格，城堡、风车、教堂点缀",
+        "landscapeDesign": "梯田式薰衣草花海、玫瑰园、向日葵田",
+        "signatureElements": [
+          "千亩薰衣草梯田",
+          "欧式城堡观景台",
+          "白色梦幻教堂",
+          "浪漫风车花田"
+        ]
+      },
+      "experienceHighlights": [
+        {
+          "name": "薰衣草梯田漫步",
+          "description": "层层叠叠的紫色花海，视觉震撼",
+          "type": "自然体验"
+        },
+        {
+          "name": "城堡观景台",
+          "description": "登顶城堡俯瞰整片紫色花海",
+          "type": "观景体验"
+        },
+        {
+          "name": "薰衣草精油制作",
+          "description": "体验薰衣草精油、香皂DIY",
+          "type": "手工体验"
+        },
+        {
+          "name": "花海热气球",
+          "description": "乘坐热气球俯瞰薰衣草花海",
+          "type": "空中体验"
+        },
+        {
+          "name": "浪漫求婚圣地",
+          "description": "白色教堂和花海是求婚婚纱照热门地",
+          "type": "浪漫体验"
+        }
+      ],
+      "openingHours": {
+        "regular": "09:00-18:00",
+        "flowerSeason": "08:30-19:00",
+        "note": "花季延长开放"
+      },
+      "ticketInfo": {
+        "adultPrice": 80,
+        "childPrice": 40,
+        "studentPrice": 60,
+        "includes": "园区游览、花海拍照",
+        "hotAirBalloon": "另收费200元/人"
+      },
+      "transportation": {
+        "metro": "地铁1号线华阳站，换乘公交",
+        "bus": "T205路香薰山谷站",
+        "car": "免费停车场",
+        "note": "距成都市区约40公里"
+      },
+      "bestSeason": "5-7月（薰衣草盛花期）",
+      "bestTime": "清晨或傍晚光线柔和，拍照最佳",
+      "suggestedDuration": "3-4小时",
+      "tips": [
+        "穿浅色长裙拍照更梦幻",
+        "带防晒和防蚊虫用品",
+        "花季周末人多，建议工作日",
+        "可自带野餐垫"
+      ],
+      "nearbyAttractions": ["SWEET010"],
+      "relatedAttractions": ["SWEET002"],
+      "multimedia": {
+        "coverImage": "chengdu-lavender.jpg",
+        "gallery": [
+          "lavender-terrace.jpg",
+          "lavender-castle.jpg",
+          "lavender-balloon.jpg",
+          "lavender-church.jpg"
+        ]
+      },
+      "rating": 4.4,
+      "reviewCount": 4580,
+      "tags": ["薰衣草", "热气球", "城堡", "婚纱照", "田园"]
+    },
+    {
+      "id": "SWEET006",
+      "name": "杭州千岛湖",
+      "aliases": ["Qiandao Lake", "千岛湖风景区", "天下第一秀水"],
+      "location": {
+        "province": "浙江省",
+        "city": "杭州市",
+        "district": "淳安县",
+        "address": "浙江省杭州市淳安县千岛湖镇",
+        "coordinates": {
+          "latitude": 29.6085,
+          "longitude": 119.0423
+        }
+      },
+      "styleDescription": "被誉为'天下第一秀水'的千岛湖，碧蓝湖水点缀千余座翠绿岛屿，晨雾缭绕如仙境，日落时分湖面金光粼粼，是华东地区最浪漫的湖光山色胜地。",
+      "visualFeatures": {
+        "colorScheme": "湖水碧蓝、岛屿翠绿、晨雾乳白、日落金黄",
+        "architectureStyle": "现代度假酒店与自然山水融合",
+        "landscapeDesign": "千岛星罗棋布、湖湾曲折、森林覆盖",
+        "signatureElements": [
+          "梅峰观岛全景",
+          "月光岛爱情主题",
+          "湖畔日落",
+          "晨雾仙境"
+        ]
+      },
+      "experienceHighlights": [
+        {
+          "name": "梅峰观岛俯瞰",
+          "description": "登顶梅峰俯瞰千岛湖全景，碧波万顷",
+          "type": "观景体验"
+        },
+        {
+          "name": "月光岛爱情锁",
+          "description": "在爱情岛挂上同心锁，许下浪漫誓言",
+          "type": "浪漫体验"
+        },
+        {
+          "name": "湖畔日落漫步",
+          "description": "湖边栈道漫步，欣赏日落金光洒湖面",
+          "type": "自然体验"
+        },
+        {
+          "name": "皮划艇游湖",
+          "description": "划着皮划艇穿梭于岛屿之间",
+          "type": "运动体验"
+        },
+        {
+          "name": "湖景酒店度假",
+          "description": "入住湖景房，推窗即是山水画卷",
+          "type": "度假体验"
+        }
+      ],
+      "openingHours": {
+        "regular": "全天开放",
+        "cruise": "08:00-16:00（游船时间）",
+        "note": "游船需提前预约"
+      },
+      "ticketInfo": {
+        "adultPrice": 150,
+        "childPrice": 75,
+        "includes": "中心湖区游船+梅峰岛+月光岛",
+        "cruise": "游船票包含在门票内"
+      },
+      "transportation": {
+        "bus": "杭州汽车西站乘大巴约2小时",
+        "car": "杭新景高速千岛湖出口",
+        "train": "千岛湖站，打车约20分钟"
+      },
+      "bestSeason": "4-10月，秋季湖水最清澈",
+      "bestTime": "清晨看晨雾，傍晚看日落",
+      "suggestedDuration": "2-3天",
+      "tips": [
+        "住湖景酒店体验更佳",
+        "秋季湖水最蓝最美",
+        "游船选上层视野更好",
+        "带好防晒用品"
+      ],
+      "nearbyAttractions": ["SWEET003"],
+      "relatedAttractions": ["SWEET007"],
+      "multimedia": {
+        "coverImage": "qiandao-lake.jpg",
+        "gallery": [
+          "qiandao-sunset.jpg",
+          "qiandao-islands.jpg",
+          "qiandao-morning.jpg",
+          "qiandao-cruise.jpg"
+        ]
+      },
+      "rating": 4.6,
+      "reviewCount": 6890,
+      "tags": ["湖泊", "岛屿", "日落", "度假", "游船"]
+    },
+    {
+      "id": "SWEET007",
+      "name": "苏州拙政园",
+      "aliases": ["Humble Administrator's Garden", "拙政园", "苏州园林"],
+      "location": {
+        "province": "江苏省",
+        "city": "苏州市",
+        "district": "姑苏区",
+        "address": "江苏省苏州市姑苏区东北街178号",
+        "coordinates": {
+          "latitude": 31.3128,
+          "longitude": 120.6295
+        }
+      },
+      "styleDescription": "中国四大名园之首，江南园林的巅峰之作。粉墙黛瓦、小桥流水、亭台楼阁，四季花开不断，春有海棠、夏有荷花、秋有桂花、冬有梅花，处处皆是诗情画意的甜美意境。",
+      "visualFeatures": {
+        "colorScheme": "粉墙黛瓦、翠绿竹林、粉红海棠、碧绿池水",
+        "architectureStyle": "江南古典园林，粉墙黛瓦、飞檐翘角",
+        "landscapeDesign": "水景为主、亭台楼阁、曲径通幽、花木扶疏",
+        "signatureElements": [
+          "远香堂荷花池",
+          "小飞虹廊桥",
+          "海棠春坞",
+          "听雨轩"
+        ]
+      },
+      "experienceHighlights": [
+        {
+          "name": "荷花池畔漫步",
+          "description": "夏季荷花盛开，远香堂前赏荷听风",
+          "type": "自然体验"
+        },
+        {
+          "name": "小飞虹拍照",
+          "description": "苏州园林唯一廊桥，粉色倒影唯美",
+          "type": "打卡拍照"
+        },
+        {
+          "name": "海棠春坞赏花",
+          "description": "春季海棠盛开，粉红花瓣飘落如雪",
+          "type": "赏花体验"
+        },
+        {
+          "name": "听雨轩品茶",
+          "description": "雨天在听雨轩品茶，听雨打芭蕉",
+          "type": "文化体验"
+        },
+        {
+          "name": "园林汉服拍照",
+          "description": "穿汉服在园林中拍照，古风甜美",
+          "type": "拍照体验"
+        }
+      ],
+      "openingHours": {
+        "regular": "07:30-17:30",
+        "peak": "07:30-18:00",
+        "note": "旺季延长开放"
+      },
+      "ticketInfo": {
+        "adultPrice": 70,
+        "studentPrice": 35,
+        "note": "旺季80元，淡季50元",
+        "bookingNote": "通过'苏州园林旅游'公众号预约"
+      },
+      "transportation": {
+        "metro": "地铁4号线北寺塔站，步行10分钟",
+        "bus": "游1、游2、游5拙政园站",
+        "car": "周边停车位紧张，建议公共交通"
+      },
+      "bestSeason": "春季（3-5月）海棠、夏季（6-8月）荷花",
+      "bestTime": "清晨人少，雨天意境最美",
+      "suggestedDuration": "2-3小时",
+      "tips": [
+        "提前预约，旺季限流",
+        "清晨7:30入园人最少",
+        "雨天更有意境",
+        "穿汉服拍照更出片"
+      ],
+      "nearbyAttractions": ["SWEET008"],
+      "relatedAttractions": ["SWEET003", "SWEET006"],
+      "multimedia": {
+        "coverImage": "zhuozheng-garden.jpg",
+        "gallery": [
+          "lotus-pond.jpg",
+          "flying-rainbow.jpg",
+          "begonia-spring.jpg",
+          "garden-rain.jpg"
+        ]
+      },
+      "rating": 4.8,
+      "reviewCount": 9870,
+      "tags": ["园林", "荷花", "海棠", "汉服", "古典"]
+    },
+    {
+      "id": "SWEET008",
+      "name": "丽江古城",
+      "aliases": ["Lijiang Old Town", "大研古城", "丽江古镇"],
+      "location": {
+        "province": "云南省",
+        "city": "丽江市",
+        "district": "古城区",
+        "address": "云南省丽江市古城区大研镇",
+        "coordinates": {
+          "latitude": 26.8721,
+          "longitude": 100.2335
+        }
+      },
+      "styleDescription": "世界文化遗产，纳西族古镇的浪漫代表。青石板路、小桥流水、红灯笼、木楼客栈，夜晚酒吧街灯火通明，清晨炊烟袅袅，是文艺青年向往的甜美慢生活天堂。",
+      "visualFeatures": {
+        "colorScheme": "木质棕色、红灯笼红、青石板灰、天空蓝",
+        "architectureStyle": "纳西族传统建筑，木质结构、飞檐翘角",
+        "landscapeDesign": "四方街广场、小桥流水、巷弄纵横、玉龙雪山远景",
+        "signatureElements": [
+          "大水车地标",
+          "四方街广场",
+          "酒吧街夜景",
+          "玉龙雪山远景"
+        ]
+      },
+      "experienceHighlights": [
+        {
+          "name": "四方街篝火晚会",
+          "description": "每晚纳西族篝火打跳，感受民族风情",
+          "type": "文化体验"
+        },
+        {
+          "name": "酒吧街夜生活",
+          "description": "灯火通明的酒吧街，民谣歌手驻唱",
+          "type": "夜生活体验"
+        },
+        {
+          "name": "清晨古城漫步",
+          "description": "清晨游客稀少，感受宁静古城",
+          "type": "探索体验"
+        },
+        {
+          "name": "客栈发呆",
+          "description": "在客栈庭院晒太阳、发呆、看书",
+          "type": "休闲体验"
+        },
+        {
+          "name": "玉龙雪山远眺",
+          "description": "古城多处可远眺玉龙雪山",
+          "type": "观景体验"
+        }
+      ],
+      "openingHours": {
+        "regular": "全天开放",
+        "note": "古城维护费50元/人"
+      },
+      "ticketInfo": {
+        "maintenance": 50,
+        "note": "古城维护费，部分客栈可代缴",
+        "validity": "7天内有效"
+      },
+      "transportation": {
+        "airport": "丽江三义机场，打车约40分钟",
+        "train": "丽江站，打车约20分钟",
+        "bus": "古城内步行"
+      },
+      "bestSeason": "3-5月、9-11月气候宜人",
+      "bestTime": "清晨和夜晚各有风情",
+      "suggestedDuration": "2-3天",
+      "tips": [
+        "住古城内客栈体验更佳",
+        "清晨6-8点游客最少",
+        "酒吧街消费较高",
+        "带好防晒和保湿用品"
+      ],
+      "nearbyAttractions": ["SWEET009"],
+      "relatedAttractions": ["SWEET004"],
+      "multimedia": {
+        "coverImage": "lijiang-old-town.jpg",
+        "gallery": [
+          "lijiang-waterwheel.jpg",
+          "lijiang-night.jpg",
+          "lijiang-morning.jpg",
+          "lijiang-snow-mountain.jpg"
+        ]
+      },
+      "rating": 4.6,
+      "reviewCount": 15680,
+      "tags": ["古镇", "民谣", "客栈", "慢生活", "纳西族"]
+    },
+    {
+      "id": "SWEET009",
+      "name": "大理洱海",
+      "aliases": ["Erhai Lake", "洱海风景区", "大理洱海环海路"],
+      "location": {
+        "province": "云南省",
+        "city": "大理白族自治州",
+        "district": "大理市",
+        "address": "云南省大理白族自治州大理市洱海",
+        "coordinates": {
+          "latitude": 25.7832,
+          "longitude": 100.1833
+        }
+      },
+      "styleDescription": "云南高原上的明珠，碧蓝湖水倒映苍山十九峰，环海路上粉色花海、白色桌椅、玻璃球网红打卡点遍布，是文艺青年心中的浪漫圣地，日出日落时分湖面金光粼粼，美不胜收。",
+      "visualFeatures": {
+        "colorScheme": "湖水碧蓝、苍山翠绿、天空湛蓝、花海粉白",
+        "architectureStyle": "白族民居、网红打卡装置、环海民宿",
+        "landscapeDesign": "环海路花海、玻璃球、白色桌椅、湖畔栈道",
+        "signatureElements": [
+          "双廊古镇",
+          "喜洲古镇",
+          "环海路花海",
+          "洱海日出日落"
+        ]
+      },
+      "experienceHighlights": [
+        {
+          "name": "环海骑行",
+          "description": "骑电动车或自行车环海，一路风景如画",
+          "type": "运动体验"
+        },
+        {
+          "name": "网红花海打卡",
+          "description": "粉色花海、白色桌椅、玻璃球拍照",
+          "type": "打卡拍照"
+        },
+        {
+          "name": "洱海日出",
+          "description": "清晨湖边看日出，金光洒满湖面",
+          "type": "自然体验"
+        },
+        {
+          "name": "双廊古镇发呆",
+          "description": "在双廊客栈阳台看洱海，享受慢时光",
+          "type": "休闲体验"
+        },
+        {
+          "name": "喜洲古镇",
+          "description": "白族民居、稻田、喜洲粑粑",
+          "type": "文化体验"
+        }
+      ],
+      "openingHours": {
+        "regular": "全天开放",
+        "note": "环海路免费"
+      },
+      "ticketInfo": {
+        "note": "洱海免费，部分景点收费",
+        "shuanglang": "双廊古镇免费",
+        "xizhou": "喜洲古镇免费"
+      },
+      "transportation": {
+        "airport": "大理机场，打车约30分钟",
+        "train": "大理站，打车约20分钟",
+        "bike": "租电动车环海约60元/天"
+      },
+      "bestSeason": "3-5月、9-11月气候宜人",
+      "bestTime": "清晨看日出，傍晚看日落",
+      "suggestedDuration": "2-3天",
+      "tips": [
+        "租电动车环海最方便",
+        "防晒很重要，高原紫外线强",
+        "住双廊或喜洲体验更佳",
+        "花海拍照收费约20-50元"
+      ],
+      "nearbyAttractions": ["SWEET008"],
+      "relatedAttractions": ["SWEET004"],
+      "multimedia": {
+        "coverImage": "erhai-lake.jpg",
+        "gallery": [
+          "erhai-sunrise.jpg",
+          "erhai-flower-field.jpg",
+          "erhai-cycling.jpg",
+          "erhai-shuanglang.jpg"
+        ]
+      },
+      "rating": 4.7,
+      "reviewCount": 12450,
+      "tags": ["湖泊", "骑行", "花海", "网红", "慢生活"]
+    },
+    {
+      "id": "SWEET010",
+      "name": "成都大熊猫繁育研究基地",
+      "aliases": ["Chengdu Panda Base", "熊猫基地", "成都大熊猫基地"],
+      "location": {
+        "province": "四川省",
+        "city": "成都市",
+        "district": "成华区",
+        "address": "四川省成都市成华区熊猫大道1375号",
+        "coordinates": {
+          "latitude": 30.7325,
+          "longitude": 104.1456
+        }
+      },
+      "styleDescription": "全球最大的大熊猫人工繁育基地，竹林环绕、溪水潺潺，憨态可掬的大熊猫在自然环境中嬉戏，黑白相间的萌态与翠绿竹林形成甜美治愈的画面，是治愈系旅行的首选。",
+      "visualFeatures": {
+        "colorScheme": "熊猫黑白、竹林翠绿、天空湛蓝、建筑木色",
+        "architectureStyle": "生态园林风格，竹林、溪流、仿生建筑",
+        "landscapeDesign": "大熊猫别墅、竹林、溪流、天鹅湖",
+        "signatureElements": [
+          "大熊猫太阳产房",
+          "大熊猫月亮产房",
+          "熊猫幼儿园",
+          "天鹅湖"
+        ]
+      },
+      "experienceHighlights": [
+        {
+          "name": "看熊猫吃竹子",
+          "description": "近距离观察大熊猫吃竹子的萌态",
+          "type": "观赏体验"
+        },
+        {
+          "name": "熊猫幼儿园",
+          "description": "看小熊猫一起玩耍打滚，萌化人心",
+          "type": "观赏体验"
+        },
+        {
+          "name": "熊猫志愿者",
+          "description": "参与熊猫志愿者项目，近距离接触",
+          "type": "互动体验"
+        },
+        {
+          "name": "天鹅湖漫步",
+          "description": "园区内天鹅湖，黑天鹅优雅游弋",
+          "type": "休闲体验"
+        },
+        {
+          "name": "熊猫纪念品",
+          "description": "购买可爱的熊猫周边纪念品",
+          "type": "购物体验"
+        }
+      ],
+      "openingHours": {
+        "regular": "07:30-18:00",
+        "note": "建议早上7:30入园，熊猫最活跃"
+      },
+      "ticketInfo": {
+        "adultPrice": 55,
+        "childPrice": 27,
+        "studentPrice": 27,
+        "note": "6岁以下儿童免费"
+      },
+      "transportation": {
+        "metro": "地铁3号线熊猫大道站，换乘公交",
+        "bus": "87路、198路熊猫基地站",
+        "car": "停车场收费10元"
+      },
+      "bestSeason": "全年，春秋最佳",
+      "bestTime": "早上7:30-10:00熊猫最活跃",
+      "suggestedDuration": "3-4小时",
+      "tips": [
+        "早上7:30开门就进，熊猫最活跃",
+        "中午熊猫睡觉，不建议中午去",
+        "穿舒适步行鞋",
+        "带好防晒用品"
+      ],
+      "nearbyAttractions": ["SWEET005"],
+      "relatedAttractions": [],
+      "multimedia": {
+        "coverImage": "panda-base.jpg",
+        "gallery": [
+          "panda-eating.jpg",
+          "panda-baby.jpg",
+          "panda-bamboo.jpg",
+          "swan-lake.jpg"
+        ]
+      },
+      "rating": 4.8,
+      "reviewCount": 18920,
+      "tags": ["熊猫", "治愈", "亲子", "竹林", "萌宠"]
+    }
+  ],
+  "relationships": [
+    {
+      "type": "theme_similarity",
+      "description": "主题相似性关联",
+      "groups": [
+        {
+          "theme": "薰衣草花海",
+          "attractions": ["SWEET002", "SWEET005"],
+          "description": "上海薰衣草庄园与成都香薰山谷同为薰衣草主题"
+        },
+        {
+          "theme": "古镇慢生活",
+          "attractions": ["SWEET004", "SWEET008", "SWEET009"],
+          "description": "鼓浪屿、丽江古城、大理洱海都是文艺慢生活代表"
+        },
+        {
+          "theme": "樱花季",
+          "attractions": ["SWEET003", "SWEET007"],
+          "description": "西湖樱花谷与拙政园都有春季赏花体验"
+        }
+      ]
+    },
+    {
+      "type": "geographic_proximity",
+      "description": "地理位置邻近关联",
+      "groups": [
+        {
+          "region": "上海周边",
+          "attractions": ["SWEET001", "SWEET002"],
+          "description": "迪士尼与薰衣草庄园距离约15分钟车程"
+        },
+        {
+          "region": "杭州周边",
+          "attractions": ["SWEET003", "SWEET006"],
+          "description": "西湖樱花谷与千岛湖可一日游"
+        },
+        {
+          "region": "云南线路",
+          "attractions": ["SWEET008", "SWEET009"],
+          "description": "丽江古城与大理洱海可串联游玩"
+        }
+      ]
+    },
+    {
+      "type": "experience_complement",
+      "description": "体验互补性关联",
+      "groups": [
+        {
+          "combo": "主题乐园+花海",
+          "attractions": ["SWEET001", "SWEET002"],
+          "description": "迪士尼童话体验与薰衣草田园体验互补"
+        },
+        {
+          "combo": "古镇+湖泊",
+          "attractions": ["SWEET008", "SWEET009"],
+          "description": "丽江古城人文与洱海自然风光互补"
+        },
+        {
+          "combo": "园林+湖泊",
+          "attractions": ["SWEET003", "SWEET006", "SWEET007"],
+          "description": "西湖樱花、千岛湖、拙政园可组合江南水乡游"
+        }
+      ]
+    }
+  ],
+  "statistics": {
+    "totalAttractions": 10,
+    "provinces": ["上海市", "浙江省", "福建省", "四川省", "江苏省", "云南省"],
+    "cities": ["上海市", "杭州市", "厦门市", "成都市", "苏州市", "丽江市", "大理白族自治州"],
+    "styleCategories": {
+      "花海田园": 3,
+      "古镇文艺": 3,
+      "主题乐园": 1,
+      "园林古典": 1,
+      "湖泊山水": 2,
+      "萌宠治愈": 1
+    },
+    "averageRating": 4.68,
+    "totalReviews": 98900
+  }
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="旅游景点预订平台，提供景点、酒店、餐饮、旅游线路等服务" />
+    <title>旅游景点预订平台</title>
+    
+    <!-- 预连接和DNS预取 -->
+    <link rel="preconnect" href="http://localhost:8082" crossorigin>
+    <link rel="dns-prefetch" href="http://localhost:8082">
+    
+    <!-- 预加载关键资源 -->
+    <link rel="preload" as="style" href="/src/assets/styles/global.css">
+    
+    <!-- 禁用页面缩放 -->
+    <meta name="HandheldFriendly" content="true">
+    <meta name="MobileOptimized" content="320">
+    
+    <!-- 禁止转码 -->
+    <meta http-equiv="Cache-Control" content="no-transform">
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.js"></script>
+    <!-- 高德地图API -->
+    <script type="text/javascript" src="https://webapi.amap.com/maps?v=2.0&key=您的高德地图API密钥"></script>
+  </body>
+</html>

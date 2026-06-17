@@ -1,0 +1,1 @@
+ALTER TABLE `order` ADD COLUMN IF NOT EXISTS product_slug VARCHAR(100) AFTER product_id;
